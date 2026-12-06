@@ -357,10 +357,17 @@ export const postBySlugQuery = groq`*[_type == "postType" && (slug[$language].cu
       "url": url,
     },
   },
-  "previousPost": *[_type == "postType" && ^.publishedAt > publishedAt]|order(publishedAt desc)[0]{ 
+  // Circular navigation: wrap to newest/oldest post at either end.
+  "previousPost": coalesce(
+    *[${allPostsFilter} && publishedAt <= now() && ^.publishedAt > publishedAt]|order(publishedAt desc)[0],
+    *[${allPostsFilter} && publishedAt <= now() && _id != ^._id]|order(publishedAt desc)[0]
+  ){
     ${previousOrNextPostProjection}
   },
-  "nextPost": *[_type == "postType" && ^.publishedAt < publishedAt]|order(publishedAt asc)[0]{ 
+  "nextPost": coalesce(
+    *[${allPostsFilter} && publishedAt <= now() && ^.publishedAt < publishedAt]|order(publishedAt asc)[0],
+    *[${allPostsFilter} && publishedAt <= now() && _id != ^._id]|order(publishedAt asc)[0]
+  ){
     ${previousOrNextPostProjection}
   },
 }`

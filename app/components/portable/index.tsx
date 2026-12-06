@@ -108,10 +108,18 @@ const PortableTextComponents = {
       </div>
     ),
     image: ({ value }: SingleImageProps) => {
-      return <SingleImage value={value} />
+      return (
+        <div className="breakout">
+          <SingleImage value={value} />
+        </div>
+      )
     },
     galleryType: ({ value }: GalleryImagesProps) => {
-      return <GalleryImages value={value} />
+      return (
+        <div className="breakout">
+          <GalleryImages value={value} />
+        </div>
+      )
     },
     horizontalRuleType: ({ value }: { value: any }) => {
       return <HorizontalRule value={value} />

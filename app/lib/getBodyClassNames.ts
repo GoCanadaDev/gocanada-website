@@ -7,7 +7,7 @@ export function getBodyClassNames(themePreference?: string): string {
   return [
     `font-sans-serif transition-colors duration-500 ease-in-out`,
     isDarkMode
-      ? `dark bg-stone-800 text-stone-300`
+      ? `dark bg-stone-900 text-stone-300`
       : `bg-[#F9F9F7] text-stone-800`,
   ]
     .join(" ")

@@ -240,8 +240,9 @@ export const loader: LoaderFunction = async ({
       headers: {
         "Cache-Control": "public, max-age=0, must-revalidate",
         "Netlify-CDN-Cache-Control": "public, s-maxage=31536000",
-        // Tag with the post id
-        "Cache-Tag": `posts:id:${post.data?._id}`,
+        // Tag with "posts" too: prev/next links depend on other posts, so any
+        // post publish/update must purge every post page.
+        "Cache-Tag": `posts, posts:id:${post.data?._id}`,
         Link: `<${post.data?.mainImage?.url ?? ""}>; rel=preload; as=image; fetchpriority=high`,
       },
     }
@@ -472,7 +473,7 @@ export default function Slug() {
               <Link
                 prefetch="intent"
                 to={`/${postToUse.language}/categories/${postToUse.categories[0].slug[postToUse.language]}/${subCategory.slug[postToUse.language]}`}
-                className="rounded bg-stone-100 px-2.5 py-0.5 font-medium text-stone-800 no-underline dark:bg-stone-700 dark:text-stone-300"
+                className="rounded-full bg-stone-200 px-2.5 py-0.5 font-medium text-stone-600 no-underline dark:bg-stone-700 dark:text-stone-300"
               >
                 {subCategory.title[postToUse.language]}
               </Link>
@@ -486,7 +487,7 @@ export default function Slug() {
         </div>
       </article>
 
-      <div className="mx-auto my-12 grid max-w-screen-xl grid-cols-1 gap-8 lg:grid-cols-2">
+      <div className="mx-auto my-12 grid max-w-screen-xl grid-cols-1 items-start gap-8 lg:grid-cols-2">
         {[postToUse.previousPost, postToUse.nextPost].map(
           (previousOrNextPost, index) => {
             if (!previousOrNextPost || !previousOrNextPost.title)

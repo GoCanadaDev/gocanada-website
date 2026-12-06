@@ -161,7 +161,7 @@ export default function CategoryByNameRoute() {
               to={`/${category.language}/categories/${
                 category.slug[category.language]
               }/${subCat.slug[category.language]}`}
-              className="inline-flex flex-nowrap rounded bg-stone-100 px-2.5 py-0.5 font-medium text-stone-800 no-underline dark:bg-stone-700 dark:text-stone-300"
+              className="inline-flex flex-nowrap rounded-full bg-stone-200 px-2.5 py-0.5 font-medium text-stone-600 no-underline dark:bg-stone-700 dark:text-stone-300"
             >
               {subCat.title[category.language]}
             </Link>

@@ -43,7 +43,7 @@ const H3 = ({ children, className }: TypographyProps) => (
 const H4 = ({ children, className }: TypographyProps) => (
   <h4
     className={cn(
-      "scroll-m-20 font-sans text-xs font-normal uppercase tracking-[6px] dark:text-stone-100",
+      "scroll-m-20 font-sans text-xs font-bold uppercase tracking-[6px] dark:text-stone-100",
       className
     )}
   >

@@ -41,7 +41,7 @@ export function Footer() {
   }, [])
 
   return (
-    <footer className="relative overflow-hidden bg-stone-800 transition-colors duration-1000 ease-in-out dark:bg-stone-900">
+    <footer className="relative overflow-hidden bg-stone-950 transition-colors duration-1000 ease-in-out dark:bg-stone-950">
       <div className="relative z-10">
         {/* <div className="container mx-auto flex items-center justify-between pb-4 pt-8 lg:px-12">
         <LogoIcon />
