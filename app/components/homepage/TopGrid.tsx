@@ -1,5 +1,6 @@
 import { Link } from "@remix-run/react"
 import { ArrowRight } from "lucide-react"
+import { useTranslation } from "react-i18next"
 
 import type { PostPreview } from "~/sanity/queries"
 
@@ -11,6 +12,10 @@ export const TopGrid = ({
 }: {
   featuredPosts: PostPreview[]
 }) => {
+  const {
+    i18n: { language },
+  } = useTranslation()
+
   return (
     <div>
       <div className="mb-3 flex items-center justify-between">
@@ -18,7 +23,8 @@ export const TopGrid = ({
           Latest Stories
         </Typography.H2>
         <Link
-          to="/en/all"
+          to={`/${language}/all`}
+          prefetch="intent"
           className="flex items-center gap-1 transition-colors duration-200 hover:text-brand"
         >
           View all stories <ArrowRight className="h-4 w-4" />

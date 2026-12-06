@@ -170,7 +170,12 @@ export default function CategoryByNameRoute() {
 
       <Separator className="my-2" />
       {category.posts?.length ? (
-        <CardGrid posts={category.posts} categoryToUse={category} />
+        <CardGrid
+          posts={category.posts}
+          categoryToUse={category}
+          showViewAll={false}
+          title={null}
+        />
       ) : (
         <Typography.Lead>No posts to display.</Typography.Lead>
       )}
