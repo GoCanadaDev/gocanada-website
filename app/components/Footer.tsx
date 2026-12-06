@@ -127,7 +127,7 @@ export function Footer() {
               </a>
             </div>
             <div className="m-auto my-12 max-w-md">
-              <h4 className="font-serif text-2xl text-stone-300">
+              <h4 className="font-serif text-2xl font-bold text-stone-300">
                 Sign up for the Go Canada newsletter
               </h4>
               <SubscribeForm pageLocation="footer" />
@@ -145,7 +145,7 @@ export function Footer() {
                   to={`/${currentLang}${link.route}`}
                   role="menuitem"
                   prefetch="intent"
-                  className="block w-1/2 px-2 py-4 tracking-widest text-stone-300 transition-colors duration-200 hover:text-brandHover md:w-auto md:px-8"
+                  className="block w-1/2 px-2 py-4 font-bold tracking-widest text-stone-300 transition-colors duration-200 hover:text-brandHover md:w-auto md:px-8"
                 >
                   {link.title[currentLang]}
                 </Link>

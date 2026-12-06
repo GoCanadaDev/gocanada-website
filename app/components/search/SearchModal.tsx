@@ -52,7 +52,7 @@ const SearchModal = () => {
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle className="font-serif">
+          <DialogTitle className="font-sans text-sm font-bold uppercase tracking-wide">
             Search by location, tag, or keyword...
           </DialogTitle>
 

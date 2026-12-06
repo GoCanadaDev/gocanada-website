@@ -26,10 +26,10 @@ const ListItem = React.forwardRef<
           to={props.href!}
           ref={ref}
           prefetch="intent"
-          className="block select-none space-y-1 rounded-md p-3 uppercase leading-none no-underline outline-none transition-colors  hover:text-brandHover  focus:text-brandHover focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:text-brandHover data-[state=open]:text-brandHover dark:hover:text-brandHover  dark:focus:text-brandHover dark:data-[active]:text-brandHover dark:data-[state=open]:text-brandHover"
+          className="block select-none space-y-1 rounded-md p-3 font-serif font-bold leading-none no-underline outline-none transition-colors  hover:text-brandHover  focus:text-brandHover focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:text-brandHover data-[state=open]:text-brandHover dark:hover:text-brandHover  dark:focus:text-brandHover dark:data-[active]:text-brandHover dark:data-[state=open]:text-brandHover"
           {...props}
         >
-          <span className="text-sm font-medium leading-none tracking-widest">
+          <span className="text-base leading-none tracking-widest">
             {title}
           </span>
         </Link>
@@ -91,7 +91,7 @@ export function DestinationsNav() {
           <NavigationMenuContent>
             <div className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[800px]">
               <div>
-                <Typography.H4 className="px-3 text-base font-bold text-brand">
+                <Typography.H4 className="px-3 text-base font-bold text-brand dark:text-brand">
                   By Province
                 </Typography.H4>
                 <ul>
@@ -112,7 +112,7 @@ export function DestinationsNav() {
                     })}
                 </ul>
                 <Separator orientation="horizontal" className="my-8 h-0.5" />
-                <Typography.H4 className="px-3 text-base font-bold text-brand">
+                <Typography.H4 className="px-3 text-base font-bold text-brand dark:text-brand">
                   By Territory
                 </Typography.H4>
                 <ul>
@@ -134,7 +134,7 @@ export function DestinationsNav() {
                 </ul>
               </div>
               <div>
-                <Typography.H4 className="px-3 text-base font-bold text-brand">
+                <Typography.H4 className="px-3 text-base font-bold text-brand dark:text-brand">
                   By City
                 </Typography.H4>
                 <ul>
@@ -151,7 +151,7 @@ export function DestinationsNav() {
                     })}
                 </ul>
                 <Separator orientation="horizontal" className="my-8 h-0.5" />
-                <Typography.H4 className="px-3 text-base font-bold text-brand">
+                <Typography.H4 className="px-3 text-base font-bold text-brand dark:text-brand">
                   Anywhere
                 </Typography.H4>
                 <ul>

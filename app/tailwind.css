@@ -147,6 +147,22 @@ input[type="search"]::-webkit-search-results-decoration {
   src: url("/fonts/HV+Analogue+Regular.otf");
 }
 
+@font-face {
+  font-family: "Site Serif";
+  src: url("/fonts/light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Site Serif";
+  src: url("/fonts/bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Scroll-driven parallax for the homepage featured hero image.
    Driven by the page's scroll position (not the hero's view progress) so it
    starts moving on the very first pixel of scroll. The image is scaled up from

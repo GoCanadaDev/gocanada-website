@@ -49,10 +49,10 @@ export const Hit = ({ hit }: HitProps) => {
           </AspectRatio>
         </div>
         <div className="space-y-2">
-          <Typography.H4 className="text-brand">
+          <Typography.H4 className="text-brand dark:text-brand">
             {hit.categories[0].title}
           </Typography.H4>
-          <Typography.H3 className="text-lg">
+          <Typography.H3 className="text-xl font-bold tracking-wide">
             <Highlight hit={hit} attribute="title" />
           </Typography.H3>
           <Typography.TextMuted className="line-clamp-5">

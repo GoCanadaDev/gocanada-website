@@ -158,7 +158,7 @@ export const HeroImage = ({
         ) : (
           <div className="" />
         )}
-        <Typography.H1 className="text-stone-200 drop-shadow-lg">
+        <Typography.H1 className="font-bold text-stone-200 drop-shadow-lg">
           {title}
         </Typography.H1>
         {typeof isSponsored === "boolean" && isSponsored === true && (
@@ -207,7 +207,7 @@ export const HeroImage = ({
         ) : (
           <div className="mb-16" />
         )}
-        <Typography.H1 className="">{title}</Typography.H1>
+        <Typography.H1 className="font-bold">{title}</Typography.H1>
         {typeof isSponsored === "boolean" && isSponsored === true && (
           <div className="mb-6 mt-4">
             <Typography.H4 className="flex items-center">

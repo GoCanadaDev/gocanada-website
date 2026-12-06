@@ -66,14 +66,14 @@ export const FeaturedPostHero = ({ post }: { post: PostPreview }) => {
           </p>
           <Typography.H1
             className={
-              "text-3xl leading-[1] !text-stone-200 drop-shadow-md duration-700 lg:text-5xl lg:leading-[1]"
+              "text-3xl font-bold leading-[1] !text-stone-200 drop-shadow-md duration-700 lg:text-5xl lg:leading-[1]"
             }
           >
             {postData.title[postData.language]}
           </Typography.H1>
-          <Typography.Lead className="leading-snug !text-stone-200 drop-shadow-md">
+          <Typography.Paragraph className="!text-stone-200 drop-shadow-md">
             {postData.excerpt[postData.language]}
-          </Typography.Lead>
+          </Typography.Paragraph>
           <Button asChild variant="secondary" className="drop-shadow-md">
             <Link prefetch="intent" to={linkTo} viewTransition>
               Read the story <ArrowRight className="h-4 w-4" />

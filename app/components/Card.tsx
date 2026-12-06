@@ -140,7 +140,7 @@ export function Card({
       <div className={cn("relative space-y-2", { "space-y-3": isLarge })}>
         <p
           className={cn(
-            "scroll-m-20 font-sans text-sm font-bold uppercase tracking-[6px] text-brand dark:text-stone-100",
+            "scroll-m-20 font-sans text-sm font-bold uppercase tracking-[6px] text-brand ",
             {
               "text-base": isLarge,
             }
@@ -155,7 +155,7 @@ export function Card({
             "mt-[11px] leading-[1] transition-colors duration-700 group-hover:text-brand",
             {
               "text-4xl lg:text-4xl": isLarge,
-              "text-3xl lg:text-3xl lg:leading-[1]": !isLarge,
+              "text-2xl lg:text-2xl lg:leading-[1]": !isLarge,
             }
           )}
         >

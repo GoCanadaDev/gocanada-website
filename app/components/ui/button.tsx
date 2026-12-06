@@ -12,14 +12,14 @@ const buttonVariants = cva(
         default:
           "border border-brandDark uppercase tracking-wide text-stone-200 bg-brand hover:bg-brandHover dark:bg-brand dark:text-stone-200 dark:hover:bg-brandHover",
         destructive:
-          "bg-red-500 text-stone-50 hover:bg-red-500/90 dark:bg-red-900 dark:text-stone-50 dark:hover:bg-red-900/90",
+          "bg-red-500 text-stone-100 hover:bg-red-500/90 dark:bg-red-900 dark:text-stone-100 dark:hover:bg-red-900/90",
         outline:
-          "border border-stone-200 bg-stone-200 hover:bg-stone-100 hover:text-stone-800 dark:border-stone-100 dark:bg-stone-950 dark:hover:bg-stone-800 dark:hover:text-stone-50",
+          "border border-stone-200 bg-stone-200 hover:bg-stone-100 hover:text-stone-800 dark:border-stone-100 dark:bg-stone-950 dark:hover:bg-stone-800 dark:hover:text-stone-100",
         secondary:
-          "bg-stone-100 text-stone-800 hover:bg-stone-100/80 dark:bg-stone-800 dark:text-stone-50 dark:hover:bg-stone-800/80",
+          "bg-stone-100 text-stone-800 hover:bg-stone-100/80 dark:bg-stone-800 dark:text-stone-100 dark:hover:bg-stone-800/80",
         ghost:
-          "hover:bg-stone-100 hover:text-stone-800 dark:hover:bg-stone-800 dark:hover:text-stone-50",
-        link: "text-stone-800 underline-offset-4 hover:underline dark:text-stone-50",
+          "hover:bg-stone-100 hover:text-stone-800 dark:hover:bg-stone-800 dark:hover:text-stone-100",
+        link: "text-stone-800 underline-offset-4 hover:underline dark:text-stone-100",
       },
       size: {
         default: "h-10 px-4 py-2",
