@@ -20,12 +20,12 @@ export function Header() {
     <header>
       <a
         href="#main"
-        className="sr-only left-1/2 z-50 translate-x-[-50%] rounded-b-md focus:not-sr-only focus:fixed focus:bg-zinc-100 focus:p-4 dark:focus:bg-zinc-800"
+        className="sr-only left-1/2 z-50 translate-x-[-50%] rounded-b-md focus:not-sr-only focus:fixed focus:bg-stone-100 focus:p-4 dark:focus:bg-stone-800"
       >
         Skip to main content
       </a>
       <TopAdBanner />
-      <div className="">
+      <div className="bg-[#F1F1ED]">
         <div className="container mx-auto flex items-center justify-between p-4 lg:px-12">
           <div className="flex">
             <Logo />
@@ -37,7 +37,7 @@ export function Header() {
             <a
               onMouseEnter={trigger as MouseEventHandler<HTMLAnchorElement>}
               href="https://www.instagram.com/canada/"
-              className="flex flex-col items-center justify-center rounded-md p-1 transition-colors duration-200 hover:text-brand focus:bg-zinc-100 focus:text-brand focus:outline-none dark:focus:bg-zinc-800"
+              className="flex flex-col items-center justify-center rounded-md p-1 transition-colors duration-200 hover:text-brand focus:bg-stone-100 focus:text-brand focus:outline-none dark:focus:bg-stone-800"
               target="_blank"
               rel="me noopener"
             >

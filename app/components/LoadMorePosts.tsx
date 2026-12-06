@@ -48,7 +48,7 @@ export const LoadMorePosts = ({
   }
 
   return (
-    <div className="mt-8 flex flex-col items-center gap-4">
+    <div className="flex flex-col items-center gap-4">
       <Button
         onClick={handleLoadMore}
         disabled={isLoading}

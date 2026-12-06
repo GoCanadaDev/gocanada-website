@@ -100,7 +100,7 @@ export const FrontAndCenterPostCarousel = ({
         </div>
         <div className="flex gap-1">
           <button
-            className="rounded-full p-1.5 text-zinc-500 hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-300 dark:text-zinc-400 hover:dark:bg-zinc-800"
+            className="rounded-full p-1.5 text-stone-500 hover:bg-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-300 dark:text-stone-400 hover:dark:bg-stone-800"
             onClick={toggleAutoplay}
             type="button"
           >
@@ -108,7 +108,7 @@ export const FrontAndCenterPostCarousel = ({
           </button>
           <div
             className={cn(
-              "relative h-2 w-32 max-w-[90%] self-center justify-self-center overflow-hidden rounded-3xl bg-white shadow-[inset_0_0_0_0.1rem_hsl(var(--border))] transition-opacity duration-300 ease-in-out dark:bg-zinc-900",
+              "relative h-2 w-32 max-w-[90%] self-center justify-self-center overflow-hidden rounded-3xl bg-stone-200 shadow-[inset_0_0_0_0.1rem_hsl(var(--border))] transition-opacity duration-300 ease-in-out dark:bg-stone-900",
               {
                 "opacity-50": !showAutoplayProgress,
               }

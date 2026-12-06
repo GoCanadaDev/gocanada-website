@@ -71,7 +71,7 @@ export function PromoPopup({ config }: { config: PopupPromoConfig }) {
               <div>
                 <Typography.H1>{config.popupTitle}</Typography.H1>
                 <Prose
-                  className="!dark:text-zinc-400 !mb-0 !mt-4 font-sans !text-zinc-500"
+                  className="!dark:text-stone-400 !mb-0 !mt-4 font-sans !text-stone-500"
                   disableHolyGrail
                 >
                   <PortableText
@@ -81,7 +81,7 @@ export function PromoPopup({ config }: { config: PopupPromoConfig }) {
                 </Prose>
                 <a
                   href={config.popupButtonUrl}
-                  className="inline-flex h-10 items-center justify-center whitespace-nowrap bg-brand px-4 py-2 text-sm font-medium text-white ring-offset-white transition-colors hover:bg-brandHover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 dark:bg-brand dark:text-white dark:ring-offset-zinc-950 dark:hover:bg-brandHover dark:focus-visible:ring-zinc-300"
+                  className="inline-flex h-10 items-center justify-center whitespace-nowrap bg-brand px-4 py-2 text-sm font-medium text-stone-200 ring-offset-white transition-colors hover:bg-brandHover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-950 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 dark:bg-brand dark:text-stone-200 dark:ring-offset-stone-950 dark:hover:bg-brandHover dark:focus-visible:ring-stone-300"
                   onClick={() => setSessionStorage()}
                 >
                   {config.popupButtonText}

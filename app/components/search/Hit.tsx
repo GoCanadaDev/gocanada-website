@@ -35,7 +35,7 @@ export const Hit = ({ hit }: HitProps) => {
         <div className="w-32 flex-shrink-0">
           <AspectRatio
             ratio={3 / 2}
-            className="w-32 overflow-hidden bg-zinc-200 dark:bg-zinc-800"
+            className="w-32 overflow-hidden bg-stone-200 dark:bg-stone-800"
           >
             <Image
               mode="cover"

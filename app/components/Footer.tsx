@@ -41,7 +41,7 @@ export function Footer() {
   }, [])
 
   return (
-    <footer className="relative overflow-hidden bg-zinc-900 transition-colors duration-1000 ease-in-out dark:bg-zinc-950">
+    <footer className="relative overflow-hidden bg-stone-800 transition-colors duration-1000 ease-in-out dark:bg-stone-900">
       <div className="relative z-10">
         {/* <div className="container mx-auto flex items-center justify-between pb-4 pt-8 lg:px-12">
         <LogoIcon />
@@ -78,8 +78,8 @@ export function Footer() {
         <div className="container mx-auto flex flex-wrap gap-8 p-4 md:flex-nowrap lg:px-12">
           <div className="w-full space-y-8 pt-4 text-center md:w-1/2">
             <LogoIcon />
-            <div className="max-w-prose text-left text-zinc-400">
-              <Typography.Paragraph className="mb-2 text-pretty text-zinc-300">
+            <div className="max-w-prose text-left text-stone-400">
+              <Typography.Paragraph className="mb-2 text-pretty text-stone-300">
                 {siteConfig?.siteDescription}
               </Typography.Paragraph>
               <Typography.TextMuted className="text-pretty leading-6">
@@ -88,7 +88,7 @@ export function Footer() {
             </div>
           </div>
           <div className="w-full pt-8 text-center md:w-1/2">
-            <Typography.H4 className="text-zinc-300">Follow Us</Typography.H4>
+            <Typography.H4 className="text-stone-300">Follow Us</Typography.H4>
             <div className="mt-2 flex flex-wrap items-center justify-center gap-4 md:flex-nowrap">
               <a
                 onMouseEnter={trigger as MouseEventHandler<HTMLAnchorElement>}
@@ -127,7 +127,7 @@ export function Footer() {
               </a>
             </div>
             <div className="m-auto my-12 max-w-md">
-              <h4 className="font-serif text-2xl text-zinc-300">
+              <h4 className="font-serif text-2xl text-stone-300">
                 Sign up for the Go Canada newsletter
               </h4>
               <SubscribeForm pageLocation="footer" />
@@ -145,7 +145,7 @@ export function Footer() {
                   to={`/${currentLang}${link.route}`}
                   role="menuitem"
                   prefetch="intent"
-                  className="block w-1/2 px-2 py-4 tracking-widest text-zinc-300 transition-colors duration-200 hover:text-brandHover md:w-auto md:px-8"
+                  className="block w-1/2 px-2 py-4 tracking-widest text-stone-300 transition-colors duration-200 hover:text-brandHover md:w-auto md:px-8"
                 >
                   {link.title[currentLang]}
                 </Link>
@@ -160,14 +160,14 @@ export function Footer() {
             ))}
           </nav>
         </div>
-        <div className="container mx-auto pb-8 pt-4 text-center text-xs text-zinc-300 lg:px-12">
+        <div className="container mx-auto pb-8 pt-4 text-center text-xs text-stone-300 lg:px-12">
           &copy; {year} Go Canada, a division of Stay &amp; Wander Media Inc.
           All Rights Reserved.
         </div>
       </div>
       <BrandArrow
         fill="white"
-        className="absolute h-full w-auto left-1/2 top-1/2 z-0 -translate-x-1/2 -translate-y-1/2 scale-125 opacity-[5%]"
+        className="absolute left-1/2 top-1/2 z-0 h-full w-auto -translate-x-1/2 -translate-y-1/2 scale-125 opacity-[5%]"
       />
     </footer>
   )

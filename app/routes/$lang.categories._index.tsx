@@ -89,7 +89,7 @@ export default function CategoryIndexRoute() {
           return (
             <div
               key={category.title[lang]}
-              className="relative mb-4 overflow-hidden rounded-md bg-zinc-50 p-4 dark:bg-zinc-800"
+              className="relative mb-4 overflow-hidden rounded-md bg-stone-50 p-4 dark:bg-stone-800"
             >
               <div className="flex items-start">
                 <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full border ">

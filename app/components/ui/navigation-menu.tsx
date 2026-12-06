@@ -41,7 +41,7 @@ NavigationMenuList.displayName = NavigationMenuPrimitive.List.displayName
 const NavigationMenuItem = NavigationMenuPrimitive.Item
 
 const navigationMenuTriggerStyle = cva(
-  "group inline-flex h-10 w-max items-center justify-center rounded-md bg-transparent  text-sm font-medium transition-colors hover:text-brand hover:text-zinc-900 focus:text-brand focus:text-zinc-900 focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:text-brand data-[state=open]:text-brand dark:hover:text-brandHover dark:hover:text-zinc-50 dark:focus:text-brandHover dark:focus:text-zinc-50 dark:data-[active]:text-brandHover dark:data-[state=open]:text-brandHover"
+  "group inline-flex h-10 w-max items-center justify-center rounded-md bg-transparent  text-sm font-medium transition-colors hover:text-brand hover:text-stone-800 focus:text-brand focus:text-stone-800 focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:text-brand data-[state=open]:text-brand dark:hover:text-brandHover dark:hover:text-stone-50 dark:focus:text-brandHover dark:focus:text-stone-50 dark:data-[active]:text-brandHover dark:data-[state=open]:text-brandHover"
 )
 
 const NavigationMenuTrigger = React.forwardRef<
@@ -87,7 +87,7 @@ const NavigationMenuViewport = React.forwardRef<
   <div className={cn("absolute left-0 top-full flex justify-center")}>
     <NavigationMenuPrimitive.Viewport
       className={cn(
-        "origin-top-center relative mt-1.5 h-[var(--radix-navigation-menu-viewport-height)] w-full max-w-[100vw] overflow-hidden rounded-md border border-zinc-200 bg-white text-zinc-950 shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-90 dark:border-zinc-100 dark:bg-zinc-900 dark:text-zinc-50 md:w-[var(--radix-navigation-menu-viewport-width)]",
+        "origin-top-center relative mt-1.5 h-[var(--radix-navigation-menu-viewport-height)] w-full max-w-[100vw] overflow-hidden rounded-md border border-stone-200 bg-stone-200 text-stone-950 shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-90 dark:border-stone-100 dark:bg-stone-900 dark:text-stone-50 md:w-[var(--radix-navigation-menu-viewport-width)]",
         className
       )}
       ref={ref}
@@ -110,7 +110,7 @@ const NavigationMenuIndicator = React.forwardRef<
     )}
     {...props}
   >
-    <div className="relative top-[60%] h-2 w-2 rotate-45 rounded-tl-sm bg-zinc-200 shadow-md dark:bg-zinc-800" />
+    <div className="relative top-[60%] h-2 w-2 rotate-45 rounded-tl-sm bg-stone-200 shadow-md dark:bg-stone-800" />
   </NavigationMenuPrimitive.Indicator>
 ))
 NavigationMenuIndicator.displayName =

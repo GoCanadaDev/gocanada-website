@@ -67,7 +67,7 @@ export const SSRSearchProvider = ({
               form: "flex gap-4",
               loadingIcon: "hidden",
               input:
-                "w-10/12 sm:text-md block rounded-md border border-zinc-300 bg-zinc-50 p-4 outline-brand outline-offset-2 text-zinc-900 focus:ring-blue-500 dark:border-zinc-600 dark:bg-zinc-700 dark:text-white dark:placeholder-zinc-400 dark:focus:ring-blue-500",
+                "w-10/12 sm:text-md block rounded-md border border-stone-300 bg-stone-50 p-4 outline-brand outline-offset-2 text-stone-800 focus:ring-blue-500 dark:border-stone-600 dark:bg-stone-700 dark:text-stone-200 dark:placeholder-stone-400 dark:focus:ring-blue-500",
             }}
             submitIconComponent={() => <Search />}
             resetIconComponent={() => <X />}

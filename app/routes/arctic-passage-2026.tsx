@@ -236,7 +236,7 @@ export default function ArcticPassage2026() {
 
               <label
                 htmlFor="show-password"
-                className="ml-1 mt-1 flex cursor-pointer select-none items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400"
+                className="ml-1 mt-1 flex cursor-pointer select-none items-center gap-2 text-sm text-stone-500 dark:text-stone-400"
               >
                 <input
                   type="checkbox"
