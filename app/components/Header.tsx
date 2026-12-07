@@ -9,7 +9,7 @@ import { Separator } from "~/components/ui/separator"
 import { useBoop } from "~/lib/useBoop"
 
 import { DestinationsNav } from "./DestinationsNav"
-import { MobileNavigation } from "./MobileNavigation"
+import { NavigationSheet } from "./NavigationSheet"
 import { SubscribeModal } from "./SubscribeModal"
 import { TopAdBanner } from "./TopAdBanner"
 
@@ -17,7 +17,7 @@ export function Header() {
   const [style, trigger] = useBoop({ scale: 1.1, rotation: 5 })
 
   return (
-    <header>
+    <header id="header">
       <a
         href="#main"
         className="sr-only left-1/2 z-50 translate-x-[-50%] rounded-b-md focus:not-sr-only focus:fixed focus:bg-stone-100 focus:p-4 dark:focus:bg-stone-800"
@@ -64,7 +64,8 @@ export function Header() {
               <ThemeToggle />
             </div>
             <Separator orientation="vertical" className="h-6" />
-            <MobileNavigation />
+            <NavigationSheet />
+            {/* <Navigation /> */}
           </div>
         </div>
       </div>

@@ -18,7 +18,7 @@ export const TopGrid = ({
 
   return (
     <div>
-      <div className="mb-3 flex items-center justify-between">
+      <div className="mb-3 flex flex-col items-start justify-between sm:flex-row sm:items-center">
         <Typography.H2 className="pb-0 font-sans text-xl font-bold uppercase tracking-widest">
           Latest Stories
         </Typography.H2>
@@ -34,9 +34,6 @@ export const TopGrid = ({
         <Card post={featuredPosts[0]} showExcerpt loadingMode="eager" />
         <Card post={featuredPosts[1]} showExcerpt loadingMode="eager" />
         <Card post={featuredPosts[2]} showExcerpt loadingMode="eager" />
-        <div className="block md:hidden">
-          <Card post={featuredPosts[3]} showExcerpt loadingMode="eager" />
-        </div>
       </div>
     </div>
   )

@@ -33,7 +33,7 @@ export const CardGrid = ({
   return (
     <div>
       {(title || showViewAll) && (
-        <div className="mb-3 flex items-center justify-between">
+        <div className="mb-3 flex flex-col items-start justify-between sm:flex-row sm:items-center">
           {title && (
             <Typography.H2 className="pb-0 font-sans text-xl font-bold uppercase tracking-widest">
               {title}

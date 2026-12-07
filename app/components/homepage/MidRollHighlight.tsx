@@ -30,8 +30,8 @@ export const MidRollHighlight = ({ post }: { post: PostPreview }) => {
   const mainImageUrl = urlForImage(imageAsset)?.width(1920).url()
 
   return (
-    <div className="mb-8 flex items-center gap-8 bg-stone-200 p-8 dark:bg-stone-700">
-      <div className="w-1/2">
+    <div className="mb-8 flex flex-col items-center gap-8 bg-stone-200 p-8 dark:bg-stone-700 md:flex-row">
+      <div className="w-full md:w-1/2">
         <img
           src={mainImageUrl}
           srcSet={imageSrcSet}
@@ -49,21 +49,17 @@ export const MidRollHighlight = ({ post }: { post: PostPreview }) => {
           } as React.ImgHTMLAttributes<HTMLImageElement>)}
         />
       </div>
-      <div className="w-1/2 space-y-4">
+      <div className="w-full space-y-4 md:w-1/2">
         <p className="font-sans text-sm font-bold uppercase tracking-[6px]">
           {postData.categories[0].title[postData.language]}
         </p>
-        <Typography.H1
-          className={
-            "text-xl leading-[1]  duration-700 lg:text-3xl lg:leading-[1]"
-          }
-        >
+        <Typography.H1 className="text-3xl leading-[1]  duration-700 lg:text-3xl lg:leading-[1]">
           {postData.title[postData.language]}
         </Typography.H1>
         <Typography.Paragraph className="text-base leading-snug ">
           {postData.excerpt[postData.language]}
         </Typography.Paragraph>
-        <Button asChild variant="secondary" className="">
+        <Button asChild variant="default" className="">
           <Link prefetch="intent" to={linkTo} viewTransition>
             Read the story <ArrowRight className="h-4 w-4" />
           </Link>

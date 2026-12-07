@@ -219,10 +219,9 @@ const Advertising = () => {
           </video>
         </div>
 
-        <Prose className="text-center">
+        <div className="mt-8 text-center">
           <Typography.H1>{staticPage.title[staticPage.language]}</Typography.H1>
-        </Prose>
-
+        </div>
         <Prose>
           <PortableText
             value={staticPage.body[staticPage.language]}
