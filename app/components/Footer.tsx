@@ -42,9 +42,9 @@ export function Footer() {
 
   return (
     <div>
-      <div className="container mx-auto flex flex-col items-center justify-between gap-8 bg-stone-300 p-4 py-12 md:flex-row lg:px-12">
+      <div className="container mx-auto flex flex-col items-center justify-between gap-8 bg-stone-300 p-4 py-12 dark:bg-stone-700 md:flex-row lg:px-12">
         <div className="w-full md:w-1/2">
-          <h4 className="font-serif text-5xl font-bold">
+          <h4 className="font-serif text-5xl font-bold ">
             See Canada differently.
           </h4>
           <p>
