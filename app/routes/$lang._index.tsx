@@ -18,6 +18,7 @@ import { Layout } from "~/components/Layout"
 import { LoadMorePosts } from "~/components/LoadMorePosts"
 import { MidRollBannerAd } from "~/components/MidRollBannerAd"
 import { PromoPopup } from "~/components/PromoPopup"
+import { TopAdBanner } from "~/components/TopAdBanner"
 import type { SupportedLanguages } from "~/i18n"
 import { isLangSupportedLang } from "~/lib/isLangSupportedLang"
 import { sanitizeStrings } from "~/lib/sanitizeStrings"
@@ -266,6 +267,7 @@ export default function Index() {
       <div className="container mx-auto grid grid-cols-1 gap-4 py-4 lg:gap-12 lg:px-12">
         <TopGrid featuredPosts={sanitizedFeaturedPosts} />
         <MidRollBannerAd />
+        <TopAdBanner />
       </div>
       <MidRollHighlight post={sanitizedFeaturedPosts[3]} />
       <div className="container mx-auto grid grid-cols-1 gap-4 py-4 lg:gap-12 lg:px-12">
