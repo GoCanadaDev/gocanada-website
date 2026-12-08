@@ -1,5 +1,5 @@
 import createImageUrlBuilder from "@sanity/image-url"
-import type { Image } from "sanity"
+import type { Image, ImageCrop, ImageHotspot } from "sanity"
 
 import { dataset, projectId } from "~/sanity/projectDetails"
 
@@ -62,4 +62,24 @@ export const generateBlurPlaceholder = (source: Image) => {
     .auto("format")
     .quality(20) // Very low quality for placeholder
     .url()
+}
+
+// CSS object-position that keeps the Sanity hotspot in view when the image is
+// cropped by object-cover. The URL builder already applies `crop` (via `rect`),
+// so the hotspot (relative to the original image) is remapped into the cropped
+// image's coordinate space.
+export const hotspotObjectPosition = (
+  hotspot?: ImageHotspot,
+  crop?: ImageCrop
+): string | undefined => {
+  if (!hotspot) {
+    return undefined
+  }
+
+  const { top = 0, bottom = 0, left = 0, right = 0 } = crop ?? {}
+  const clamp = (n: number) => Math.min(1, Math.max(0, n))
+  const x = clamp((hotspot.x - left) / (1 - left - right || 1))
+  const y = clamp((hotspot.y - top) / (1 - top - bottom || 1))
+
+  return `${(x * 100).toFixed(2)}% ${(y * 100).toFixed(2)}%`
 }

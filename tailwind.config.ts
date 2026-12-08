@@ -23,6 +23,7 @@ const config = {
         brand: "#bf2327",
         brandHover: "#d64945",
         brandDark: "#a00007",
+        almond: "#F1F1ED",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -63,8 +64,15 @@ const config = {
         sm: "calc(var(--radius) - 4px)",
       },
       fontFamily: {
-        sans: ["PT Sans", "Inter", "Roboto", "Open Sans", "sans-serif"],
-        serif: ["Rasa", "PT Serif", "serif"],
+        sans: [
+          "Figtree",
+          "PT Sans",
+          "Inter",
+          "Roboto",
+          "Open Sans",
+          "sans-serif",
+        ],
+        serif: ["Site Serif", "Rasa", "PT Serif", "serif"],
         alternateSerif: ["HV analogue", "Rasa", "PT Serif", "serif"],
         body: [
           "Libre Baskerville",

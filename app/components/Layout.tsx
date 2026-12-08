@@ -59,7 +59,7 @@ export function Layout({ children, translationUrl, useMargins }: LayoutProps) {
               <TooltipTrigger asChild>
                 <button
                   onClick={handleScrollUp}
-                  className="fixed bottom-4 right-4 rounded-full bg-zinc-200 p-2 hover:bg-zinc-100 dark:bg-zinc-700 dark:hover:bg-zinc-600"
+                  className="fixed bottom-4 right-4 rounded-full bg-stone-200 p-2 hover:bg-stone-100 dark:bg-stone-700 dark:hover:bg-stone-600"
                 >
                   <ArrowUp />
                 </button>

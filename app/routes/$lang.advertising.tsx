@@ -166,7 +166,7 @@ export const loader: LoaderFunction = async ({ params }) => {
 export const headers: HeadersFunction = ({ loaderHeaders }) => loaderHeaders
 
 const RequiredText = () => (
-  <span className="ml-2 font-sans text-sm font-normal text-zinc-500 dark:text-zinc-400">
+  <span className="ml-2 font-sans text-sm font-normal text-stone-500 dark:text-stone-400">
     (required)
   </span>
 )
@@ -219,10 +219,9 @@ const Advertising = () => {
           </video>
         </div>
 
-        <Prose className="text-center">
+        <div className="mt-8 text-center">
           <Typography.H1>{staticPage.title[staticPage.language]}</Typography.H1>
-        </Prose>
-
+        </div>
         <Prose>
           <PortableText
             value={staticPage.body[staticPage.language]}
@@ -352,7 +351,7 @@ const Advertising = () => {
                 <div data-netlify-recaptcha="true"></div>
                 <Button
                   type="submit"
-                  className="bg-brand font-sans font-bold hover:bg-brandHover dark:bg-brand dark:text-white dark:hover:bg-brandHover"
+                  className="bg-brand font-sans font-bold hover:bg-brandHover dark:bg-brand dark:text-stone-200 dark:hover:bg-brandHover"
                 >
                   Submit
                 </Button>

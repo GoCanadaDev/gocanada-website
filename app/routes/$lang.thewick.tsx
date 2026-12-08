@@ -100,7 +100,7 @@ const TheWick = () => {
             )}
             components={PortableTextComponents}
           />
-          <div className="mb-8 border border-zinc-300 bg-zinc-100 p-4 dark:border-zinc-700 dark:bg-zinc-800">
+          <div className="mb-8 border border-stone-300 bg-stone-100 p-4 dark:border-stone-700 dark:bg-stone-800">
             <SubscribeForm pageLocation="thewick" />
           </div>
           <PortableText

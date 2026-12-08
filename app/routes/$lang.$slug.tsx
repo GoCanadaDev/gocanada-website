@@ -240,8 +240,9 @@ export const loader: LoaderFunction = async ({
       headers: {
         "Cache-Control": "public, max-age=0, must-revalidate",
         "Netlify-CDN-Cache-Control": "public, s-maxage=31536000",
-        // Tag with the post id
-        "Cache-Tag": `posts:id:${post.data?._id}`,
+        // Tag with "posts" too: prev/next links depend on other posts, so any
+        // post publish/update must purge every post page.
+        "Cache-Tag": `posts, posts:id:${post.data?._id}`,
         Link: `<${post.data?.mainImage?.url ?? ""}>; rel=preload; as=image; fetchpriority=high`,
       },
     }
@@ -380,7 +381,7 @@ export default function Slug() {
           })}
         >
           <div className="w-full text-center">
-            <Typography.Paragraph className="font-sans text-xl italic text-zinc-500 md:text-2xl">
+            <Typography.Paragraph className="font-sans text-xl italic text-stone-500 md:text-2xl">
               {postToUse.excerpt[postToUse.language]}
             </Typography.Paragraph>
           </div>
@@ -419,7 +420,7 @@ export default function Slug() {
                 <Separator className="h-0.5" />
 
                 <Prose
-                  className="!dark:text-zinc-400 !mb-0 !mt-4 font-sans !text-zinc-500"
+                  className="!dark:text-stone-400 !mb-0 !mt-4 font-sans !text-stone-500"
                   disableHolyGrail
                 >
                   <PortableText
@@ -472,7 +473,7 @@ export default function Slug() {
               <Link
                 prefetch="intent"
                 to={`/${postToUse.language}/categories/${postToUse.categories[0].slug[postToUse.language]}/${subCategory.slug[postToUse.language]}`}
-                className="rounded bg-zinc-100 px-2.5 py-0.5 font-medium text-zinc-800 no-underline dark:bg-zinc-700 dark:text-zinc-300"
+                className="rounded-full bg-stone-200 px-2.5 py-0.5 font-medium text-stone-600 no-underline dark:bg-stone-700 dark:text-stone-300"
               >
                 {subCategory.title[postToUse.language]}
               </Link>
@@ -486,7 +487,7 @@ export default function Slug() {
         </div>
       </article>
 
-      <div className="mx-auto my-12 grid max-w-screen-xl grid-cols-1 gap-8 lg:grid-cols-2">
+      <div className="mx-auto my-12 grid max-w-screen-xl grid-cols-1 items-start gap-8 lg:grid-cols-2">
         {[postToUse.previousPost, postToUse.nextPost].map(
           (previousOrNextPost, index) => {
             if (!previousOrNextPost || !previousOrNextPost.title)

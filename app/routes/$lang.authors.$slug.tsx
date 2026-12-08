@@ -144,7 +144,7 @@ export default function AuthorBySlugRoute() {
       <AuthorCard author={author} />
       <Separator className="my-8" />
       {author.posts && author.posts.length > 0 ? (
-        <CardGrid posts={author.posts} />
+        <CardGrid posts={author.posts} showViewAll={false} title={null} />
       ) : (
         <div className="text-center">
           <Search className="mb-4 inline h-12 w-12" />

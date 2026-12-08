@@ -56,7 +56,7 @@ export const PrevButton: React.FC<PropType> = (props) => {
   return (
     <button
       type="button"
-      className="z-10 m-0 flex size-8 cursor-pointer appearance-none items-center justify-center rounded-full border-0 bg-transparent p-0 text-zinc-600 shadow-[inset_0_0_0_0.1rem_hsl(var(--border))] disabled:opacity-30 dark:text-zinc-300"
+      className="z-10 m-0 flex size-8 cursor-pointer appearance-none items-center justify-center rounded-full border-0 bg-transparent p-0 text-stone-600 shadow-[inset_0_0_0_0.1rem_hsl(var(--border))] disabled:opacity-30 dark:text-stone-300"
       {...restProps}
     >
       <svg className="h-[35%] w-[35%]" viewBox="0 0 532 532">
@@ -76,7 +76,7 @@ export const NextButton: React.FC<PropType> = (props) => {
   return (
     <button
       type="button"
-      className="z-10 m-0 flex size-8 cursor-pointer appearance-none items-center justify-center rounded-full border-0 bg-transparent p-0 text-zinc-600 shadow-[inset_0_0_0_0.1rem_hsl(var(--border))] disabled:opacity-50 dark:text-zinc-300"
+      className="z-10 m-0 flex size-8 cursor-pointer appearance-none items-center justify-center rounded-full border-0 bg-transparent p-0 text-stone-600 shadow-[inset_0_0_0_0.1rem_hsl(var(--border))] disabled:opacity-50 dark:text-stone-300"
       {...restProps}
     >
       <svg className="h-[35%] w-[35%]" viewBox="0 0 532 532">

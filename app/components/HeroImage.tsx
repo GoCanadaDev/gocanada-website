@@ -1,7 +1,11 @@
 import { Link, useParams } from "@remix-run/react"
 import type { ImageCrop, ImageHotspot, Reference } from "sanity"
 
-import { generateSrcSet, urlForImage } from "~/lib/sanity.image"
+import {
+  generateSrcSet,
+  hotspotObjectPosition,
+  urlForImage,
+} from "~/lib/sanity.image"
 import { cn } from "~/lib/utils"
 import type { Post } from "~/sanity/queries"
 
@@ -67,7 +71,7 @@ export const HeroImage = ({
       >
         <figcaption
           className={cn(
-            "flex justify-between font-sans text-zinc-500 dark:text-zinc-400",
+            "flex justify-between font-sans text-stone-500 dark:text-stone-400",
             {
               "px-4 pt-2": fullBleed,
             }
@@ -105,6 +109,10 @@ export const HeroImage = ({
 
   const imageSrcSet = generateSrcSet(imageAsset)
   const mainImageUrl = urlForImage(imageAsset)?.width(1920).url()
+  const imageStyle: React.CSSProperties = {
+    objectPosition: hotspotObjectPosition(hotspot, crop),
+    ...(viewTransitionName && { viewTransitionName }),
+  }
 
   return fullBleed ? (
     <section
@@ -122,7 +130,7 @@ export const HeroImage = ({
           loading="eager"
           className="block h-auto max-h-screen w-full select-none object-cover"
           alt={alt ?? ""}
-          style={viewTransitionName ? { viewTransitionName } : undefined}
+          style={imageStyle}
           {...({
             fetchpriority: "high",
           } as React.ImgHTMLAttributes<HTMLImageElement>)}
@@ -137,7 +145,7 @@ export const HeroImage = ({
       />
       <div className="absolute inset-0 z-[3] mx-auto flex h-auto max-w-[100ch] flex-col items-center justify-center px-8 text-center">
         {category ? (
-          <Typography.H4 className="mb-6 text-white drop-shadow-lg">
+          <Typography.H4 className="mb-6 text-stone-200 drop-shadow-lg">
             <Link
               prefetch="intent"
               to={`/${params.lang}/categories/${
@@ -150,12 +158,12 @@ export const HeroImage = ({
         ) : (
           <div className="" />
         )}
-        <Typography.H1 className="text-white drop-shadow-lg">
+        <Typography.H1 className="font-bold text-stone-200 drop-shadow-lg">
           {title}
         </Typography.H1>
         {typeof isSponsored === "boolean" && isSponsored === true && (
           <div className="mb-6 mt-4">
-            <Typography.H4 className="flex items-center text-white drop-shadow-lg">
+            <Typography.H4 className="flex items-center text-stone-200 drop-shadow-lg">
               {typeof sponsoredText === "string" ? sponsoredText : "Sponsored"}
             </Typography.H4>
           </div>
@@ -177,7 +185,7 @@ export const HeroImage = ({
             }
           )}
           alt={alt ?? ""}
-          style={viewTransitionName ? { viewTransitionName } : undefined}
+          style={imageStyle}
           {...({
             fetchpriority: "high",
           } as React.ImgHTMLAttributes<HTMLImageElement>)}
@@ -199,7 +207,7 @@ export const HeroImage = ({
         ) : (
           <div className="mb-16" />
         )}
-        <Typography.H1 className="">{title}</Typography.H1>
+        <Typography.H1 className="font-bold">{title}</Typography.H1>
         {typeof isSponsored === "boolean" && isSponsored === true && (
           <div className="mb-6 mt-4">
             <Typography.H4 className="flex items-center">

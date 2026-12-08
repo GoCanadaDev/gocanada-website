@@ -66,7 +66,7 @@ const PortableTextComponents = {
   },
   types: {
     subscribeFormType: ({ value }: { value: { trackingName: string } }) => (
-      <div className="mb-8 border border-zinc-300 bg-zinc-100 p-4 dark:border-zinc-700 dark:bg-zinc-800">
+      <div className="mb-8 border border-stone-300 bg-stone-100 p-4 dark:border-stone-700 dark:bg-stone-800">
         <SubscribeForm pageLocation={value.trackingName} />
       </div>
     ),
@@ -108,10 +108,18 @@ const PortableTextComponents = {
       </div>
     ),
     image: ({ value }: SingleImageProps) => {
-      return <SingleImage value={value} />
+      return (
+        <div className="breakout">
+          <SingleImage value={value} />
+        </div>
+      )
     },
     galleryType: ({ value }: GalleryImagesProps) => {
-      return <GalleryImages value={value} />
+      return (
+        <div className="breakout">
+          <GalleryImages value={value} />
+        </div>
+      )
     },
     horizontalRuleType: ({ value }: { value: any }) => {
       return <HorizontalRule value={value} />

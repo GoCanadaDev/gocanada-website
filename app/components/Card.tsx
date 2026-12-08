@@ -41,7 +41,7 @@ export function Card({
       }, cycleTime)
       return () => clearInterval(interval)
     }
-  }, [post, isLarge])
+  }, [post, isLarge, disableImageTransition])
 
   const linkTo = post?.language
     ? `/${post.language}/${post.slug[post.language]}`
@@ -62,7 +62,7 @@ export function Card({
         >
           <AspectRatio
             ratio={3 / 2}
-            className="mb-4 overflow-hidden bg-zinc-200 dark:bg-zinc-800"
+            className="mb-4 overflow-hidden bg-stone-200 dark:bg-stone-800"
           >
             <Link prefetch="intent" to={linkTo} viewTransition>
               <div className="relative h-full w-full">
@@ -72,7 +72,7 @@ export function Card({
                   id={post.mainImage.id}
                   alt=""
                   width={isLarge || hideImage ? 1024 : 576}
-                  height={isLarge || hideImage ? 640 : 384}
+                  height={isLarge || hideImage ? 683 : 384}
                   preview={post.mainImage.preview ?? ""}
                   loading={loadingMode}
                   style={
@@ -106,7 +106,7 @@ export function Card({
                     id={post.secondaryImage.id}
                     alt=""
                     width={isLarge ? 1024 : 576}
-                    height={isLarge ? 640 : 384}
+                    height={isLarge ? 683 : 384}
                     preview={post.secondaryImage.preview ?? ""}
                     loading={loadingMode}
                     className={cn(
@@ -128,7 +128,7 @@ export function Card({
       ) : (
         <AspectRatio
           ratio={3 / 2}
-          className="mb-4 overflow-hidden bg-zinc-200 dark:bg-zinc-800"
+          className="mb-4 overflow-hidden bg-stone-200 dark:bg-stone-800"
         >
           <img
             src="https://place-hold.it/1024x640/bf2327/ffffff&text=placeholder&bold&fontsize=24"
@@ -140,7 +140,7 @@ export function Card({
       <div className={cn("relative space-y-2", { "space-y-3": isLarge })}>
         <p
           className={cn(
-            "scroll-m-20 font-sans text-sm font-normal uppercase tracking-[6px] text-brand dark:text-zinc-100",
+            "scroll-m-20 font-sans text-sm font-bold uppercase tracking-[6px] text-brand ",
             {
               "text-base": isLarge,
             }
@@ -155,7 +155,7 @@ export function Card({
             "mt-[11px] leading-[1] transition-colors duration-700 group-hover:text-brand",
             {
               "text-4xl lg:text-4xl": isLarge,
-              "text-3xl lg:text-3xl lg:leading-[1]": !isLarge,
+              "text-2xl lg:text-2xl lg:leading-[1]": !isLarge,
             }
           )}
         >
@@ -164,7 +164,7 @@ export function Card({
         {showExcerpt ? (
           <Typography.Paragraph
             className={cn(
-              "line-clamp-2 text-sm leading-snug text-zinc-600  dark:text-zinc-300"
+              "line-clamp-2 text-sm leading-snug text-stone-600  dark:text-stone-300"
             )}
           >
             {post.excerpt[post.language]}
@@ -172,7 +172,7 @@ export function Card({
         ) : null}
         <Typography.Paragraph
           className={cn(
-            "text-xs uppercase tracking-widest text-zinc-500 dark:text-zinc-400"
+            "text-xs uppercase tracking-widest text-stone-500 dark:text-stone-400"
           )}
         >
           By {typeof post.author?.name === "string" ? post.author.name : "TBD"}

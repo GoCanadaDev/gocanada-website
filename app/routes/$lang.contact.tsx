@@ -199,7 +199,7 @@ export const loader: LoaderFunction = async ({ params }) => {
 export const headers: HeadersFunction = ({ loaderHeaders }) => loaderHeaders
 
 const RequiredText = () => (
-  <span className="ml-2 font-sans text-sm font-normal text-zinc-500 dark:text-zinc-400">
+  <span className="ml-2 font-sans text-sm font-normal text-stone-500 dark:text-stone-400">
     (required)
   </span>
 )
@@ -403,7 +403,7 @@ const Contact = () => {
                   <Button
                     type="submit"
                     disabled={isSubmitting}
-                    className="bg-brand font-sans font-bold hover:bg-brandHover dark:bg-brand dark:text-white dark:hover:bg-brandHover"
+                    className="bg-brand font-sans font-bold hover:bg-brandHover dark:bg-brand dark:text-stone-200 dark:hover:bg-brandHover"
                   >
                     {isSubmitting ? "Submitting..." : "Submit"}
                   </Button>

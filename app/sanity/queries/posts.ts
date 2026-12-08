@@ -110,6 +110,27 @@ export const postsCountQuery = groq`{
   "total": count(*[_type == "postType" && defined(slug[$language].current) && !(_id in *[_type == "featuredPostsConfig"][0].frontAndCenterPosts[]._ref) && !(_id in *[_type == "featuredPostsConfig"][0].featuredPosts[]._ref) && !(_id in *[_type == "featuredPostsConfig"][0].trendingPosts[]._ref)] | order(publishedAt desc))
 }`
 
+// "All stories" page (/$lang/all): every published post in the language,
+// newest first. Unlike the homepage queries, featured/trending posts are NOT
+// excluded. Drafts and release versions are excluded explicitly.
+export const ALL_POSTS_PAGE_SIZE = 24
+
+const allPostsFilter = `_type == "postType" && defined(slug[$language].current) && defined(publishedAt) && !(_id in path("drafts.**")) && !(_id in path("versions.**"))`
+
+export const allPostsQuery = groq`*[${allPostsFilter}] | order(publishedAt desc, _id desc)[0...${ALL_POSTS_PAGE_SIZE}]{
+  ${postsProjection}
+}`
+
+// Cursor pagination on (publishedAt, _id) so posts sharing a publishedAt
+// value are not skipped between pages.
+export const loadMoreAllPostsQuery = groq`*[${allPostsFilter} && (publishedAt < $lastPublishedAt || (publishedAt == $lastPublishedAt && _id < $lastPostId))] | order(publishedAt desc, _id desc)[0...${ALL_POSTS_PAGE_SIZE}]{
+  ${postsProjection}
+}`
+
+export const allPostsCountQuery = groq`{
+  "total": count(*[${allPostsFilter}])
+}`
+
 export async function getPosts(client: SanityClient, language: string) {
   const result = await client.fetch(postsQuery, { language })
   return Object.values(sanitizeStrings(result)) as Post[]
@@ -336,10 +357,17 @@ export const postBySlugQuery = groq`*[_type == "postType" && (slug[$language].cu
       "url": url,
     },
   },
-  "previousPost": *[_type == "postType" && ^.publishedAt > publishedAt]|order(publishedAt desc)[0]{ 
+  // Circular navigation: wrap to newest/oldest post at either end.
+  "previousPost": coalesce(
+    *[${allPostsFilter} && publishedAt <= now() && ^.publishedAt > publishedAt]|order(publishedAt desc)[0],
+    *[${allPostsFilter} && publishedAt <= now() && _id != ^._id]|order(publishedAt desc)[0]
+  ){
     ${previousOrNextPostProjection}
   },
-  "nextPost": *[_type == "postType" && ^.publishedAt < publishedAt]|order(publishedAt asc)[0]{ 
+  "nextPost": coalesce(
+    *[${allPostsFilter} && publishedAt <= now() && ^.publishedAt < publishedAt]|order(publishedAt asc)[0],
+    *[${allPostsFilter} && publishedAt <= now() && _id != ^._id]|order(publishedAt asc)[0]
+  ){
     ${previousOrNextPostProjection}
   },
 }`
