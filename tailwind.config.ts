@@ -23,6 +23,7 @@ const config = {
         brand: "#bf2327",
         brandHover: "#d64945",
         brandDark: "#a00007",
+        almond: "#F1F1ED",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

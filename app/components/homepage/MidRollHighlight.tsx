@@ -30,7 +30,7 @@ export const MidRollHighlight = ({ post }: { post: PostPreview }) => {
   const mainImageUrl = urlForImage(imageAsset)?.width(1920).url()
 
   return (
-    <div className="bg-stone-200 dark:bg-stone-700">
+    <div className="bg-almond dark:bg-stone-700">
       <div className="container mx-auto mb-8 flex flex-col items-center gap-8 space-y-4 py-8 md:flex-row lg:px-12">
         <div className="w-full md:w-1/2">
           <img

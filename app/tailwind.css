@@ -55,7 +55,7 @@
   Works from any nesting depth, as long as the parent column is centered.
 */
 :root {
-  --breakout-gutter: 3rem;
+  --breakout-gutter: 6rem;
 }
 @media not all and (min-width: 768px) {
   :root {

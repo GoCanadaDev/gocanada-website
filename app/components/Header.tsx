@@ -25,7 +25,7 @@ export function Header() {
         Skip to main content
       </a>
       <TopAdBanner />
-      <div className="bg-[#F1F1ED] dark:bg-stone-950">
+      <div className="bg-almond dark:bg-stone-700">
         <div className="container mx-auto flex items-center justify-between p-4 lg:px-12">
           <div className="flex">
             <Logo />
