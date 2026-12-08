@@ -24,7 +24,7 @@ export function Header() {
       >
         Skip to main content
       </a>
-      <TopAdBanner />
+      {/* <TopAdBanner /> */}
       <div className="bg-almond dark:bg-stone-700">
         <div className="container mx-auto flex items-center justify-between p-4 lg:px-12">
           <div className="flex">
