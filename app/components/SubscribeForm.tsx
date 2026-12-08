@@ -79,11 +79,7 @@ export const SubscribeForm = ({
       >
         <input type="hidden" name="pathname" value={location.pathname} />
         <input type="hidden" name="pageLocation" value={pageLocation} />
-        <div
-          className={cn("flex w-full items-end space-x-2", {
-            dark: pageLocation === "footer",
-          })}
-        >
+        <div className="flex w-full items-end space-x-2">
           <FormField
             control={form.control}
             name="email"
