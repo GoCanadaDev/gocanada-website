@@ -64,6 +64,11 @@ const PortableTextComponents = {
   marks: {
     link: createLinkMark(false),
   },
+  block: {
+    blockquote: ({ children }: { children?: React.ReactNode }) => (
+      <blockquote className="text-2xl italic">{children}</blockquote>
+    ),
+  },
   types: {
     subscribeFormType: ({ value }: { value: { trackingName: string } }) => (
       <div className="mb-8 border border-stone-300 bg-stone-100 p-4 dark:border-stone-700 dark:bg-stone-800">

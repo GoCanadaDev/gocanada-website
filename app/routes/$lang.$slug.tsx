@@ -381,7 +381,7 @@ export default function Slug() {
           })}
         >
           <div className="w-full text-center">
-            <Typography.Paragraph className="font-sans text-xl italic text-stone-500 md:text-2xl">
+            <Typography.Paragraph className="font-sans text-xl md:text-2xl">
               {postToUse.excerpt[postToUse.language]}
             </Typography.Paragraph>
           </div>
