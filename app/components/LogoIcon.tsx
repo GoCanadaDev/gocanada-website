@@ -4,9 +4,9 @@ export function LogoIcon() {
   return (
     <Link
       to="/en"
-      className="rounded-md p-2 hover:opacity-90 focus:bg-stone-100 focus-visible:outline-none dark:focus:bg-stone-800"
+      className="inline-block rounded-md hover:opacity-90 focus:bg-stone-100 focus-visible:outline-none dark:focus:bg-stone-800"
     >
-      <span className="sr-only">Go Canada</span>
+      <span className="sr-only">Go Canada icon logo</span>
       <svg
         version="1.1"
         xmlns="http://www.w3.org/2000/svg"
