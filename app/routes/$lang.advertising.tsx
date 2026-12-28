@@ -15,7 +15,8 @@ import {
   generateOrganizationSchema,
   generateWebsiteSchema,
 } from "~/lib/structuredData"
-import { genericMetaTags } from "~/lib/utils"
+import { useActiveSection } from "~/lib/useActiveSection"
+import { cn, genericMetaTags } from "~/lib/utils"
 import { client } from "~/sanity/client"
 import type { SiteConfigType } from "~/sanity/queries/siteConfig"
 import { getSiteConfig } from "~/sanity/queries/siteConfig"
@@ -108,6 +109,25 @@ const subNavItems = [
   },
 ]
 
+const sectionIds = subNavItems.map((item) => item.href.slice(1))
+
+const handleSubNavClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+  // Let the browser handle "open in new tab" and similar
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+
+  const { hash } = event.currentTarget
+  const section = document.getElementById(hash.slice(1))
+  if (!section) return
+
+  event.preventDefault()
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches
+  section.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" })
+  // Keep the URL shareable, preserving the router's history state
+  window.history.replaceState(window.history.state, "", hash)
+}
+
 // `src` omits the `-{width}w.webp` suffix. `colSpan` must be a full class name so
 // Tailwind can find it, and each row of the 12-column grid should add up to 12.
 const selectedWork = [
@@ -175,7 +195,7 @@ const SectionWrapper = ({
   heading: string
 }) => (
   <section
-    className="border-l-2 pl-8"
+    className="scroll-mt-4 border-l-2 pl-8"
     id={subNavItems
       .find((item) => item.label === heading)
       ?.href.replace(/#/g, "")}
@@ -186,6 +206,7 @@ const SectionWrapper = ({
 )
 const Advertising = () => {
   const { staticPage } = useLoaderData<StaticPageLoaderData>()
+  const activeSectionId = useActiveSection(sectionIds)
 
   return (
     <div className="bg-stone-900 text-stone-100">
@@ -235,13 +256,22 @@ const Advertising = () => {
       <div className="container mx-auto py-8 lg:px-12">
         <div className="grid grid-cols-12">
           <div className="col-span-2 text-sm">
-            <nav>
+            <nav className="sticky top-4">
               <ul className="space-y-4">
                 {subNavItems.map((item) => (
                   <li key={item.href}>
                     <a
                       href={item.href}
-                      className="rounded-full border px-2 py-1"
+                      onClick={handleSubNavClick}
+                      aria-current={
+                        item.href === `#${activeSectionId}`
+                          ? "location"
+                          : undefined
+                      }
+                      className={cn(
+                        "rounded-full border px-3 py-1 font-bold transition-colors duration-300 ease-in-out",
+                        item.href === `#${activeSectionId}` && "border-brand"
+                      )}
                     >
                       {item.label}
                     </a>
