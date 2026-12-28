@@ -18,7 +18,7 @@ import { Image } from "./Image"
 import { SubscribeForm } from "./SubscribeForm"
 import { Typography } from "./Typography"
 
-export function Footer() {
+export function Footer({ hideForm }: { hideForm?: boolean }) {
   const rootLoaderData = useRootLoaderData()
   const partners = rootLoaderData?.partners
   const siteConfig = rootLoaderData?.siteConfig
@@ -36,20 +36,22 @@ export function Footer() {
 
   return (
     <div>
-      <div className="container mx-auto flex flex-col items-center justify-between gap-8 border-t-2 border-t-brand bg-almond p-4 py-12 dark:bg-stone-700 md:flex-row lg:px-12">
-        <div className="w-full md:w-1/2">
-          <h4 className="font-serif text-5xl font-bold ">
-            See Canada differently.
-          </h4>
-          <p>
-            The best places, stories and experiences from across the country,
-            delivered to your inbox.
-          </p>
+      {!hideForm && (
+        <div className="container mx-auto flex flex-col items-center justify-between gap-8 border-t-2 border-t-brand bg-almond p-4 py-12 dark:bg-stone-700 md:flex-row lg:px-12">
+          <div className="w-full md:w-1/2">
+            <h4 className="font-serif text-5xl font-bold ">
+              See Canada differently.
+            </h4>
+            <p>
+              The best places, stories and experiences from across the country,
+              delivered to your inbox.
+            </p>
+          </div>
+          <div className="w-full md:w-1/2">
+            <SubscribeForm pageLocation="footer" />
+          </div>
         </div>
-        <div className="w-full md:w-1/2">
-          <SubscribeForm pageLocation="footer" />
-        </div>
-      </div>
+      )}
       <footer className="relative overflow-hidden bg-stone-950 transition-colors duration-1000 ease-in-out dark:bg-stone-950">
         <div className="relative z-10">
           {siteConfig?.enablePartners && (
