@@ -13,6 +13,10 @@ type LoadMorePostsProps = {
   onPostsLoaded: (posts: PostPreview[]) => void
   currentCount: number
   totalCount: number
+  // GROQ query to fetch the next page. Receives $language, $lastId (legacy:
+  // last post's publishedAt), $lastPublishedAt and $lastPostId.
+  // Defaults to the homepage query.
+  query?: string
 }
 
 export const LoadMorePosts = ({
@@ -22,6 +26,7 @@ export const LoadMorePosts = ({
   onPostsLoaded,
   currentCount,
   totalCount,
+  query = loadMorePostsQuery,
 }: LoadMorePostsProps) => {
   const [isLoading, setIsLoading] = useState(false)
 
@@ -33,9 +38,11 @@ export const LoadMorePosts = ({
   const handleLoadMore = async () => {
     setIsLoading(true)
     try {
-      const result = await client.fetch(loadMorePostsQuery, {
+      const result = await client.fetch(query, {
         language,
         lastId: lastPostPublishedAt || "",
+        lastPublishedAt: lastPostPublishedAt || "",
+        lastPostId: lastPostId || "",
       })
       if (result) {
         onPostsLoaded(result)
@@ -48,7 +55,7 @@ export const LoadMorePosts = ({
   }
 
   return (
-    <div className="mt-8 flex flex-col items-center gap-4">
+    <div className="flex flex-col items-center gap-4">
       <Button
         onClick={handleLoadMore}
         disabled={isLoading}

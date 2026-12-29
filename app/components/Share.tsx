@@ -127,7 +127,7 @@ export function Share({ url, title, tags, media, description }: ShareProps) {
         onClick={() => copy()}
         aria-label="Copy link to clipboard"
       >
-        <Link className="text-white" size={16} />
+        <Link className="text-stone-200" size={16} />
       </button>
     </div>
   )

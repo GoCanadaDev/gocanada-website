@@ -1,56 +1,24 @@
-import { zodResolver } from "@hookform/resolvers/zod"
-import { PortableText } from "@portabletext/react"
-import type {
-  ActionFunction,
-  HeadersFunction,
-  LoaderFunction,
-} from "@remix-run/node"
+import type { HeadersFunction, LoaderFunction } from "@remix-run/node"
 import { json } from "@remix-run/node"
 import type { MetaFunction } from "@remix-run/react"
-import {
-  Form as RemixForm,
-  redirect,
-  useLoaderData,
-  useSearchParams,
-  useSubmit,
-} from "@remix-run/react"
-import { useEffect, useRef } from "react"
-import { useForm } from "react-hook-form"
-import { toast } from "sonner"
-import { z } from "zod"
+import { useLoaderData } from "@remix-run/react"
+import { ArrowUpRight, Clapperboard, Dot, Eye, Mail, Play } from "lucide-react"
+import { useEffect } from "react"
 
-import { Layout } from "~/components/Layout"
-import PortableTextComponents from "~/components/portable"
-import Prose from "~/components/portable/Prose"
-import { Typography } from "~/components/Typography"
-import { Button } from "~/components/ui/button"
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "~/components/ui/form"
-import { Input } from "~/components/ui/input"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "~/components/ui/select"
-import { Textarea } from "~/components/ui/textarea"
+import { Footer } from "~/components/Footer"
+import { Logo } from "~/components/Logo"
+import { LogoMarquee } from "~/components/LogoMarquee"
+import { AspectRatio } from "~/components/ui/aspect-ratio"
+import { Separator } from "~/components/ui/separator"
 import { isLangSupportedLang } from "~/lib/isLangSupportedLang"
-import { postFormUrlEncoded } from "~/lib/postFormUrlEncoded"
 import {
   generateBlogSchema,
   generateBreadcrumbSchema,
   generateOrganizationSchema,
   generateWebsiteSchema,
 } from "~/lib/structuredData"
-import { useOtherLanguage } from "~/lib/useOtherLanguage"
-import { genericMetaTags } from "~/lib/utils"
+import { useActiveSection } from "~/lib/useActiveSection"
+import { cn, genericMetaTags } from "~/lib/utils"
 import { client } from "~/sanity/client"
 import type { SiteConfigType } from "~/sanity/queries/siteConfig"
 import { getSiteConfig } from "~/sanity/queries/siteConfig"
@@ -87,51 +55,6 @@ export const meta: MetaFunction<typeof loader> = ({
   })
 }
 
-const formSchema = z.object({
-  firstName: z
-    .string()
-    .min(2, {
-      message: "First name must be at least 2 characters.",
-    })
-    .max(50, {
-      message: "First name must be at most 50 characters.",
-    }),
-  lastName: z.string().max(50, {
-    message: "Last name must be at most 50 characters.",
-  }),
-  email: z.string().email(),
-  subject: z.string({ required_error: "Please select a subject." }),
-  message: z
-    .string()
-    .min(10, {
-      message: "Message must be at least 10 characters.",
-    })
-    .max(500, {
-      message: "Message must be at most 500 characters.",
-    }),
-})
-
-export const action: ActionFunction = async ({ request }) => {
-  const formData = await request.formData()
-  const values = {
-    "form-name": "contact-form",
-    "bot-field": String(formData.get("bot-field")) ?? "",
-    firstName: String(formData.get("firstName")) ?? "",
-    lastName: String(formData.get("lastName")) ?? "",
-    email: String(formData.get("email")) ?? "",
-    subject: `${String(formData.get("subject")) ?? `New Advertising inquiry`} - ${String(formData.get("email"))}`,
-    message: String(formData.get("message")) ?? "",
-  }
-
-  if (values["bot-field"] !== "") {
-    return null
-  }
-
-  await postFormUrlEncoded<typeof values>(values)
-
-  return redirect(`${request.url}?submitted`)
-}
-
 type StaticPageLoaderData = {
   staticPage: StaticPage
   siteConfig: SiteConfigType
@@ -165,48 +88,190 @@ export const loader: LoaderFunction = async ({ params }) => {
 
 export const headers: HeadersFunction = ({ loaderHeaders }) => loaderHeaders
 
-const RequiredText = () => (
-  <span className="ml-2 font-sans text-sm font-normal text-zinc-500 dark:text-zinc-400">
-    (required)
-  </span>
+const subNavItems = [
+  {
+    label: "Overview",
+    href: "#overview",
+  },
+  {
+    label: "Audience & Reach",
+    href: "#audience",
+  },
+  {
+    label: "Go Canada Studios",
+    href: "#studios",
+  },
+  {
+    label: "Partnerships",
+    href: "#partnerships",
+  },
+  {
+    label: "Contact",
+    href: "#contact",
+  },
+]
+
+const sectionIds = subNavItems.map((item) => item.href.slice(1))
+
+const handleSubNavClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+  // Let the browser handle "open in new tab" and similar
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+
+  const { hash } = event.currentTarget
+  const section = document.getElementById(hash.slice(1))
+  if (!section) return
+
+  event.preventDefault()
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches
+  section.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" })
+  // Keep the URL shareable, preserving the router's history state
+  window.history.replaceState(window.history.state, "", hash)
+}
+
+// `src` omits the `-{width}w.webp` suffix. `colSpan` must be a full class name so
+// Tailwind can find it, and each row of the 12-column grid should add up to 12.
+const selectedWork = [
+  {
+    src: "/images/advertising/HD4A2537",
+    colSpan: "col-span-5",
+    alt: "Travellers stepping off a boat onto a rocky shoreline beneath misty mountains",
+    delay: "delay-100",
+  },
+  {
+    src: "/images/advertising/BRAD_THRIVETOURS_SSM_PhotoByTaylorBurk0F1A3015-5",
+    colSpan: "col-span-2",
+    alt: "Portrait of a Thrive Tours guide Brad wearing a branded cap and shirt",
+    delay: "delay-300",
+  },
+  {
+    src: "/images/advertising/0F1A22614",
+    colSpan: "col-span-5",
+    alt: "Two people loading bags into an SUV surrounded by autumn foliage",
+    delay: "delay-500",
+  },
+  {
+    src: "/images/advertising/041A1543",
+    colSpan: "col-span-5",
+    alt: "Two women walking down a sweeping wood-lined staircase",
+    delay: "delay-100",
+  },
+  {
+    src: "/images/advertising/ShaneChartrand-08051-Edit",
+    colSpan: "col-span-3",
+    alt: "Overhead view of plated dishes on dark stoneware",
+    delay: "delay-300",
+  },
+  {
+    src: "/images/advertising/BAAWAATINGPOWWOW_SSM_PhotoByTaylorBurk0F1A2256-3BAAWAATINGPOWWOW_SSM_PhotoByTaylorBurk0F1A2818",
+    colSpan: "col-span-4",
+    alt: "Powwow dancers in colourful regalia walking hand in hand with a child",
+    delay: "delay-500",
+  },
+  {
+    src: "/images/advertising/TaylorBurkPhoto_ITAC_SpiritBearLodge_HiRes_--7",
+    colSpan: "col-span-5",
+    alt: "Spirit bear wading through a calm forest river",
+    delay: "delay-100",
+  },
+  {
+    src: "/images/advertising/HD4A6997",
+    colSpan: "col-span-2",
+    alt: "Paddler leaning over the side of a canoe to touch the water",
+    delay: "delay-300",
+  },
+  {
+    src: "/images/advertising/TaylorBurkPhoto_TourismCalgaryFall2025_SmithbiltHats-23",
+    colSpan: "col-span-5",
+    alt: "Smiling woman trying on a cowboy hat in a hat shop",
+    delay: "delay-500",
+  },
+]
+
+const selectedWorkWidths = [400, 800, 1200, 1600]
+
+const partnerLogos = [
+  { src: "/images/advertising/corona.svg", alt: "Corona", className: "h-16" },
+  { src: "/images/advertising/lexus.svg", alt: "Lexus", className: "h-12" },
+  {
+    src: "/images/advertising/red-bull.svg",
+    alt: "Red Bull",
+    className: "h-16",
+  },
+  {
+    src: "/images/advertising/flight-centre.svg",
+    alt: "Flight Centre",
+    className: "h-8",
+  },
+]
+
+const sectionHeading = (text: string) => (
+  <div className="mb-8 flex items-center gap-8">
+    <h1 className="font-bold uppercase tracking-widest">{text}</h1>
+    <Separator orientation="horizontal" className="h-2 w-32 bg-brand" />
+  </div>
 )
+
+const SectionWrapper = ({
+  children,
+  heading,
+}: {
+  children: React.ReactNode
+  heading: string
+}) => (
+  <section
+    className="scroll-mt-4 border-l-2 pl-8"
+    id={subNavItems
+      .find((item) => item.label === heading)
+      ?.href.replace(/#/g, "")}
+  >
+    {sectionHeading(heading)}
+    {children}
+  </section>
+)
+
+const animateClass =
+  "animated opacity-0 -translate-x-4 transition-[opacity,transform] duration-1000 [&.scroll-animated]:opacity-100 [&.scroll-animated]:translate-x-0"
 
 const Advertising = () => {
   const { staticPage } = useLoaderData<StaticPageLoaderData>()
-  const otherLanguage = useOtherLanguage()
-
-  const [searchParams] = useSearchParams()
-  const submit = useSubmit()
-  const formRef = useRef<HTMLFormElement>(null)
-
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      firstName: "",
-      lastName: "",
-      email: "",
-      subject: "",
-      message: "",
-    },
-  })
+  const activeSectionId = useActiveSection(sectionIds)
 
   useEffect(() => {
-    if (searchParams.get("submitted") !== null) {
-      toast.success(`Thanks, we've received your message.`)
-      form.reset()
-    }
-  }, [searchParams])
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("scroll-animated")
+          }
+        })
+      },
+      { threshold: 0.1 }
+    )
 
-  const handleSubmit = async () => {
-    if (Object.keys(form.formState.errors).length === 0) {
-      submit(formRef.current)
-    }
-  }
+    const elements = document.querySelectorAll(".scroll-animation .animated")
+    elements.forEach((element) => observer.observe(element))
+
+    return () => observer.disconnect()
+  }, [])
 
   return (
-    <Layout translationUrl={`/${otherLanguage}/advertising`}>
-      <article className="mb-24 mt-8">
-        <div className="w-full">
+    <div className="scroll-animation bg-stone-900 text-stone-100 antialiased">
+      <header className="container mx-auto py-4">
+        <div className="flex items-center justify-start gap-4 overflow-hidden">
+          <div className="w-24 shrink-0 sm:w-auto">
+            <Logo className="shrink-0" />
+          </div>
+          <Separator orientation="vertical" className="h-8" />
+          <span className="shrink-0 text-sm font-bold uppercase tracking-widest sm:text-base">
+            Work With Us
+          </span>
+          <Separator orientation="horizontal" />
+        </div>
+      </header>
+      <div className="relative">
+        <AspectRatio ratio={2.5} className="overflow-clip">
           <video
             playsInline
             autoPlay
@@ -217,151 +282,351 @@ const Advertising = () => {
           >
             <source src={staticPage.videoUrl} type="video/mp4" />
           </video>
-        </div>
-
-        <Prose className="text-center">
-          <Typography.H1>{staticPage.title[staticPage.language]}</Typography.H1>
-        </Prose>
-
-        <Prose>
-          <PortableText
-            value={staticPage.body[staticPage.language]}
-            components={PortableTextComponents}
-          />
-          <div className="mt-8">
-            <Typography.H1 className="mb-0">
-              Partner with Us / Request a Media Kit
-            </Typography.H1>
-            <Typography.Paragraph>
-              Please reach out using the form and someone from our team will be
-              in contact.
-            </Typography.Paragraph>
-
-            <Form {...form}>
-              <RemixForm
-                className="space-y-2"
-                data-netlify="true"
-                method="POST"
-                ref={formRef}
-                onSubmit={form.handleSubmit(handleSubmit)}
-              >
-                <input type="hidden" name="form-name" value="contact-form" />
-                <p className="hidden">
-                  <label>
-                    Don't fill this out if you're human:{" "}
-                    <input name="bot-field" />
-                  </label>
-                </p>
-                <div className="flex gap-4">
-                  <FormField
-                    control={form.control}
-                    name="firstName"
-                    render={({ field }) => (
-                      <FormItem className="flex-1">
-                        <FormLabel>
-                          First Name
-                          <RequiredText />
-                        </FormLabel>
-                        <FormControl>
-                          <Input {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="lastName"
-                    render={({ field }) => (
-                      <FormItem className="flex-1">
-                        <FormLabel>Last Name</FormLabel>
-                        <FormControl>
-                          <Input {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-                <FormField
-                  control={form.control}
-                  name="email"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>
-                        Email
-                        <RequiredText />
-                      </FormLabel>
-                      <FormControl>
-                        <Input {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="subject"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>
-                        Subject
-                        <RequiredText />
-                      </FormLabel>
-                      <Select
-                        name={field.name}
-                        onValueChange={(e) => {
-                          field.onChange(e)
-                        }}
-                        defaultValue={field.value}
-                      >
-                        <FormControl>
-                          <SelectTrigger>
-                            <SelectValue placeholder="Select an option" />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          <SelectItem value="Partner With Us">
-                            Partner With Us
-                          </SelectItem>
-                          <SelectItem value="Media Kit Request">
-                            Media Kit Request
-                          </SelectItem>
-                          <SelectItem value="Other">Other</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="message"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>
-                        Message
-                        <RequiredText />
-                      </FormLabel>
-                      <FormControl>
-                        <Textarea {...field} maxLength={500} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <div data-netlify-recaptcha="true"></div>
-                <Button
-                  type="submit"
-                  className="bg-brand font-sans font-bold hover:bg-brandHover dark:bg-brand dark:text-white dark:hover:bg-brandHover"
-                >
-                  Submit
-                </Button>
-              </RemixForm>
-            </Form>
+        </AspectRatio>
+        <div className="relative mx-auto mt-8 h-fit sm:absolute sm:inset-0 sm:top-1/2 sm:mt-0 sm:-translate-y-1/2">
+          <div className="container mx-auto mb-8">
+            <h1 className="w-full text-4xl font-bold drop-shadow-md sm:w-2/3 sm:text-5xl md:text-6xl lg:w-1/2">
+              Let's Create Something Worth Sharing.
+            </h1>
           </div>
-        </Prose>
-      </article>
-    </Layout>
+        </div>
+      </div>
+      <div className="container mx-auto py-0 sm:py-8">
+        <Separator orientation="horizontal" className="my-2" />
+      </div>
+      <section aria-label="Brands we've worked with">
+        <LogoMarquee logos={partnerLogos} />
+      </section>
+      <div className="container mx-auto py-0 sm:py-8">
+        <Separator orientation="horizontal" className="my-2" />
+      </div>
+      <div className="container mx-auto py-8">
+        <div className="grid grid-cols-12">
+          <div className="col-span-2 text-sm">
+            <nav className="sticky top-4">
+              <ul className="space-y-4">
+                {subNavItems.map((item) => (
+                  <li key={item.href}>
+                    <a
+                      href={item.href}
+                      onClick={handleSubNavClick}
+                      aria-current={
+                        item.href === `#${activeSectionId}`
+                          ? "location"
+                          : undefined
+                      }
+                      className={cn(
+                        "rounded-full border px-3 py-1 font-bold transition-colors duration-300 ease-in-out hover:border-brand",
+                        item.href === `#${activeSectionId}` && "border-brand"
+                      )}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+          <div className="col-span-10 space-y-8">
+            <SectionWrapper heading="Overview">
+              <div className="flex gap-16">
+                <div className="w-1/2 border-r-2">
+                  <h2 className={cn("text-6xl font-bold", animateClass)}>
+                    Original Storytelling. <br />
+                    Global Reach.
+                  </h2>
+                </div>
+                <div className="w-1/2 space-y-4">
+                  <p className={cn("delay-100", animateClass)}>
+                    Go Canada is an independent Canadian travel media and
+                    production company, bringing together original filmmaking,
+                    photography and editorial storytelling with @CANADA, one of
+                    the world's largest communities of Canada-focused
+                    travellers.
+                  </p>
+                  <p className={cn("delay-200", animateClass)}>
+                    Through our social channels and publishing platforms, we
+                    help brands and destinations create compelling content and
+                    connect with travel audiences around the world.
+                  </p>
+                </div>
+              </div>
+              <div className="mt-8 border-b-8 border-brand" />
+            </SectionWrapper>
+            <div className="relative overflow-hidden py-8">
+              <div className="absolute inset-0 z-0">
+                <img
+                  src="/images/advertising/HD4A2537-1600w.webp"
+                  srcSet="/images/advertising/HD4A2537-400w.webp 400w, /images/advertising/HD4A2537-800w.webp 800w, /images/advertising/HD4A2537-1200w.webp 1200w, /images/advertising/HD4A2537-1600w.webp 1600w"
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  alt=""
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="absolute inset-0 z-10 hidden w-full bg-gradient-to-r from-stone-900 via-stone-900/80 to-transparent md:block"></div>
+              <div className="absolute -right-64 bottom-0 top-16 z-20 w-full">
+                <img
+                  src="/images/advertising/hand-with-phone-1600w.webp"
+                  srcSet="/images/advertising/hand-with-phone-400w.webp 400w, /images/advertising/hand-with-phone-800w.webp 800w, /images/advertising/hand-with-phone-1200w.webp 1200w, /images/advertising/hand-with-phone-1600w.webp 1600w"
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  alt=""
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="relative z-30">
+                <SectionWrapper heading="Audience & Reach">
+                  <h2 className={cn("text-4xl font-bold", animateClass)}>
+                    A Global Audience,
+                    <br /> Built Around Canada.
+                  </h2>
+                  <h2
+                    className={cn("text-8xl font-bold delay-200", animateClass)}
+                  >
+                    2.4M+
+                  </h2>
+                  <span
+                    className={cn(
+                      "mb-8 block font-bold uppercase tracking-wider delay-300",
+                      animateClass
+                    )}
+                  >
+                    Instagram followers worldwide
+                  </span>
+                  <div className="w-1/2">
+                    <div className="flex h-24 items-start gap-8 text-xs font-bold uppercase tracking-wider">
+                      <div className={cn("delay-300", animateClass)}>
+                        <span className="block text-4xl">3.2M</span> views in
+                        the last 30 days
+                      </div>
+                      <Separator orientation="vertical" className="" />
+                      <div className={cn("delay-500", animateClass)}>
+                        <span className="block text-4xl">79%</span> of our
+                        audience aged 25&ndash;44
+                      </div>
+                      <Separator orientation="vertical" className="" />
+                      <div className={cn("delay-700", animateClass)}>
+                        <span className="block text-4xl">150k+</span> minimum
+                        guaranteed impressions per sponsored carousel
+                      </div>
+                    </div>
+                    <Separator orientation="horizontal" className="my-8" />
+                    {sectionHeading("Our audience by location")}
+                    <div className="flex h-16 items-start gap-8 text-xs font-bold uppercase tracking-wider">
+                      <div className={cn("", animateClass)}>
+                        <span className="block text-4xl">550k+</span> Canada
+                      </div>
+                      <Separator orientation="vertical" className="" />
+                      <div className={cn("delay-300", animateClass)}>
+                        <span className="block text-4xl">300k+</span> United
+                        States
+                      </div>
+                      <Separator orientation="vertical" className="" />
+                      <div className={cn("delay-500", animateClass)}>
+                        <span className="block text-4xl">220k+</span> India
+                      </div>
+                      <Separator orientation="vertical" className="" />
+                      <div className={cn("delay-700", animateClass)}>
+                        <span className="block text-4xl">120k+</span> Brazil
+                      </div>
+                    </div>
+                    <Separator orientation="horizontal" className="mb-4 mt-8" />
+                    <div className="flex items-center gap-2">
+                      <Mail /> Plus 22K newsletter subscribers through
+                      GoCanada.com.
+                    </div>
+                  </div>
+                </SectionWrapper>
+              </div>
+            </div>
+            <SectionWrapper heading="Beyond the numbers">
+              <div className="grid min-h-24 grid-cols-12 gap-16">
+                <div className="col-span-5 space-y-4">
+                  <h2 className={cn("text-5xl font-bold", animateClass)}>
+                    Some stories take on a life of their own.
+                  </h2>
+                  <p className={cn("text-lg delay-100", animateClass)}>
+                    Our reach extends well beyond our follower count. Through
+                    compelling editorial content, @CANADA regularly generates
+                    organic moments of discovery, with standout stories reaching
+                    new audiences, sparking conversations and being shared far
+                    beyond our own community.
+                  </p>
+                </div>
+                <div className="col-span-4 border-l-2 pl-16">
+                  <div
+                    className={cn(
+                      "group relative overflow-hidden rounded-3xl",
+                      animateClass
+                    )}
+                  >
+                    <img
+                      src="/images/advertising/floating-flutes.jpg"
+                      alt="Floating Flutes"
+                      className="transition-opacity duration-300 group-hover:opacity-60"
+                    />
+                    <span className="absolute bottom-4 left-4 flex items-center gap-1 font-bold transition-opacity duration-300 group-hover:opacity-60">
+                      <Eye /> 3.8M
+                    </span>
+                    <span className="absolute right-4 top-4 transition-opacity duration-300 group-hover:opacity-60">
+                      <Clapperboard />
+                    </span>
+                    <a
+                      href="https://www.instagram.com/reel/DSnZD80gWX4/"
+                      className="absolute inset-0"
+                      aria-label="Watch on Instagram"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 scale-0 opacity-0 transition-transform duration-300 ease-in-out group-hover:scale-100 group-hover:opacity-100">
+                        <span className="flex size-12 items-center justify-center rounded-full bg-stone-100/50">
+                          <Play />
+                        </span>
+                      </span>
+                    </a>
+                  </div>
+                </div>
+                <div className="col-span-3 font-bold uppercase tracking-wider">
+                  <span className="mb-8 block">Organic Community Share</span>
+                  <div className={cn("delay-100", animateClass)}>
+                    <span className="block text-5xl">3.8M</span> views
+                  </div>
+                  <Separator
+                    orientation="horizontal"
+                    className="my-4 bg-brand"
+                  />
+                  <div className={cn("delay-300", animateClass)}>
+                    <span className="block text-5xl">23k</span> shares
+                  </div>
+                  <Separator orientation="horizontal" className="my-4" />
+                  <div className={cn("delay-500", animateClass)}>
+                    <span className="block text-5xl">177,568</span> interactions
+                  </div>
+                </div>
+              </div>
+            </SectionWrapper>
+            <div>&nbsp;</div>
+            <Separator orientation="horizontal" className="opacity-40" />
+            <div>&nbsp;</div>
+            <div className="flex flex-col items-center gap-8 pb-16 text-center">
+              <Separator
+                orientation="horizontal"
+                className="h-2 w-32 bg-brand"
+              />
+              <h2 className="text-4xl font-bold">
+                Great stories deserve an audience. We bring both.
+              </h2>
+            </div>
+            <SectionWrapper heading="Go Canada Studios">
+              <div className="flex gap-16">
+                <div className="flex w-1/2 flex-col justify-center border-r-2">
+                  <h2 className={cn("text-5xl font-bold", animateClass)}>
+                    Canadian stories. World-class creative.
+                  </h2>
+                </div>
+                <div className="w-1/2 space-y-4">
+                  <p className={cn("delay-100", animateClass)}>
+                    Go Canada Studios is our creative production arm, bringing
+                    together a nationwide network of photographers, filmmakers
+                    and storytellers to create original content for destinations
+                    and brands.
+                  </p>
+                  <p className={cn("delay-200", animateClass)}>
+                    From cinematic films and commercial photography to editorial
+                    features and social-first campaigns, we develop and produce
+                    work that captures the character of a place, connects with
+                    audiences and delivers lasting value across our partners'
+                    own channels.
+                  </p>
+                </div>
+              </div>
+              <Separator orientation="horizontal" className="my-8 opacity-40" />
+              <div className="mb-4 flex justify-between text-sm">
+                <div className="font-bold uppercase tracking-wider">
+                  Selected work
+                </div>
+                <div className="opacity-60">Original campaign imagery</div>
+              </div>
+              {/* The aspect ratio sets the overall height, split into 3 equal rows */}
+              <div className="mb-12 grid aspect-[14/9] min-h-0 grid-cols-12 grid-rows-3 gap-2">
+                {selectedWork.map(({ src, colSpan, alt, delay }) => (
+                  <img
+                    key={src}
+                    src={`${src}-1600w.webp`}
+                    srcSet={selectedWorkWidths
+                      .map((width) => `${src}-${width}w.webp ${width}w`)
+                      .join(", ")}
+                    sizes="35vw"
+                    alt={alt}
+                    className={`h-full w-full object-cover ${colSpan} ${delay} ${animateClass}`}
+                  />
+                ))}
+              </div>
+
+              {sectionHeading("What we create")}
+
+              <div className="grid grid-cols-3 gap-8">
+                <div className={cn("space-y-4 delay-100", animateClass)}>
+                  <Separator orientation="horizontal" className="opacity-40" />
+                  <h2 className="text-xl font-bold">Film & Motion</h2>
+                  <p className="text-stone-400">
+                    Hero films, documentaries, branded films and short-form
+                    video built for campaigns and multi-channel use.
+                  </p>
+                </div>
+                <div className={cn("space-y-4 delay-300", animateClass)}>
+                  <Separator orientation="horizontal" className="opacity-40" />
+                  <h2 className="text-xl font-bold">Commercial Photography</h2>
+                  <p className="text-stone-400">
+                    Campaign imagery and evergreen asset libraries for
+                    destination marketing, advertising and brand-owned channels.
+                  </p>
+                </div>
+                <div className={cn("space-y-4 delay-500", animateClass)}>
+                  <Separator orientation="horizontal" className="opacity-40" />
+                  <h2 className="text-xl font-bold">
+                    Editorial & Social-First
+                  </h2>
+                  <p className="text-stone-400">
+                    Photo essays, creator-led stories, editorial features and
+                    original content designed for digital audiences.
+                  </p>
+                </div>
+              </div>
+              <div className="my-8 space-y-4">
+                <Separator orientation="horizontal" className="opacity-40" />
+                <div className="flex items-center gap-4 text-sm">
+                  <span className="font-bold uppercase tracking-wider">
+                    Full-Service Production
+                  </span>
+                  <div className="flex items-center text-stone-400">
+                    <span>Creative development</span>
+                    <Dot /> <span>Pre-production</span> <Dot />
+                    <span>Production</span> <Dot />
+                    <span>Post-production</span> <Dot />
+                    <span>Licensing & asset delivery</span>
+                  </div>
+                </div>
+                <Separator orientation="horizontal" className="opacity-40" />
+              </div>
+              <div className="my-8 flex justify-between">
+                <h2 className="text-2xl font-bold">
+                  Original productions. With or without media distribution.
+                </h2>
+                <a
+                  href="/en/contact"
+                  className="flex items-center gap-4 rounded-full border px-4 py-2 text-sm font-bold transition-colors duration-200 hover:border-brand"
+                >
+                  Discuss a production{" "}
+                  <ArrowUpRight className="size-4 text-brand" />
+                </a>
+              </div>
+              <Separator orientation="horizontal" className="h-2 bg-brand" />
+            </SectionWrapper>
+          </div>
+        </div>
+      </div>
+      <Footer hideForm />
+    </div>
   )
 }
 

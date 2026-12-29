@@ -69,7 +69,7 @@ export const links: LinksFunction = () => [
     crossOrigin: "anonymous",
   },
   {
-    href: "https://fonts.googleapis.com/css2?family=Rasa:ital,wght@0,300..700;1,300..700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap",
+    href: "https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Rasa:ital,wght@0,300..700;1,300..700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap",
     rel: "stylesheet",
   },
   {
@@ -370,11 +370,13 @@ function App() {
             src={`https://www.googletagmanager.com/ns.html?id=${ENV.GTAG_ID}`}
             height="0"
             width="0"
+            title="Google Tag Manager"
             style={{ display: "none", visibility: "hidden" }}
           ></iframe>
           <img
             height="1"
             width="1"
+            alt=""
             style={{ display: "none" }}
             src={`https://www.facebook.com/tr?id=${ENV.FACEBOOK_PIXEL_ID}&ev=PageView&noscript=1`}
           />

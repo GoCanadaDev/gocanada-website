@@ -35,14 +35,14 @@ export const SubscribeModal = ({
         <Button
           type="button"
           variant="link"
-          className="px-1 py-0 text-sm uppercase tracking-wide text-brand hover:no-underline md:text-base"
+          className="px-1 py-0 text-sm uppercase tracking-wide hover:text-brand hover:no-underline dark:text-stone-200 hover:dark:text-brand md:text-base"
         >
           Newsletter
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle className="font-serif text-3xl">
+          <DialogTitle className="font-serif text-3xl font-bold tracking-tighter">
             {submitted
               ? `Thanks, we've received your request.`
               : "Sign up for the Go Canada newsletter"}

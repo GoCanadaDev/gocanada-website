@@ -30,13 +30,13 @@
 /* full bleed holy grail layout https://www.joshwcomeau.com/css/full-bleed/ */
 .holy-grail {
   display: grid;
-  grid-template-columns: 1fr min(65ch, calc(100% - 64px)) 1fr;
+  grid-template-columns: 1fr min(78ch, calc(100% - 64px)) 1fr;
   grid-column-gap: 32px;
 }
 
 @media not all and (min-width: 768px) {
   .holy-grail {
-    grid-template-columns: 1fr min(65ch, calc(100% - 32px)) 1fr;
+    grid-template-columns: 1fr min(78ch, calc(100% - 32px)) 1fr;
     grid-column-gap: 16px;
   }
 }
@@ -47,6 +47,34 @@
 .full-bleed {
   width: 100%;
   grid-column: 1 / 4;
+}
+
+/*
+  Breakout: widen post images past the prose column, leaving
+  --breakout-gutter on each side of the viewport. Tweak the gutter here.
+  Works from any nesting depth, as long as the parent column is centered.
+*/
+:root {
+  --breakout-gutter: 6rem;
+  --breakout-max: 80rem;
+}
+@media not all and (min-width: 768px) {
+  :root {
+    --breakout-gutter: 1rem;
+  }
+}
+.breakout {
+  --breakout-width: min(
+    100vw - 2 * var(--breakout-gutter),
+    var(--breakout-max)
+  );
+  width: var(--breakout-width);
+  /* center on the parent column, whatever the resolved width */
+  margin-left: calc(50% - var(--breakout-width) / 2);
+}
+.breakout:has(.full-bleed) {
+  /* fullBleed images go edge to edge, no gutter, no max */
+  --breakout-width: 100vw;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -122,4 +150,48 @@ input[type="search"]::-webkit-search-results-decoration {
 @font-face {
   font-family: "HV analogue";
   src: url("/fonts/HV+Analogue+Regular.otf");
+}
+
+@font-face {
+  font-family: "Site Serif";
+  src: url("/fonts/light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Site Serif";
+  src: url("/fonts/bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Scroll-driven parallax for the homepage featured hero image.
+   Driven by the page's scroll position (not the hero's view progress) so it
+   starts moving on the very first pixel of scroll. The image is scaled up from
+   its bottom edge, giving ~10% of extra image above the frame; that overhang
+   hides the gap that would otherwise open at the top while the hero is still
+   fully on screen. It drifts down 15vh over the first 100vh of scroll
+   (~15% of scroll speed). Unsupported browsers just get a static image. */
+@keyframes hero-parallax {
+  from {
+    transform: translateY(0) scale(1.1);
+  }
+  to {
+    transform: translateY(15vh) scale(1.1);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-parallax {
+      transform-origin: bottom center;
+      animation: hero-parallax linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+      will-change: transform;
+    }
+  }
 }

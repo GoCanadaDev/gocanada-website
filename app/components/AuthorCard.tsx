@@ -93,7 +93,7 @@ export function AuthorCard({
   })
   return (
     <div className="space-y-8 text-center">
-      <div className="mx-auto flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border border-zinc-300 bg-zinc-200 text-zinc-300 dark:border-zinc-700 dark:bg-zinc-800">
+      <div className="mx-auto flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border border-stone-300 bg-stone-200 text-stone-300 dark:border-stone-700 dark:bg-stone-800">
         {author.image?.id ? (
           <Image
             mode="cover"
@@ -128,7 +128,7 @@ export function AuthorCard({
               <a
                 href={link.url}
                 key={link.key}
-                className="flex gap-2 rounded-md p-2 transition-colors duration-200  hover:text-brand focus:bg-zinc-100 focus:text-brand focus:outline-none dark:focus:bg-zinc-800"
+                className="flex gap-2 rounded-md p-2 transition-colors duration-200  hover:text-brand focus:bg-stone-100 focus:text-brand focus:outline-none dark:focus:bg-stone-800"
                 target="_blank"
                 rel="noopener"
               >

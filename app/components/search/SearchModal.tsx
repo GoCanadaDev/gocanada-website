@@ -43,7 +43,7 @@ const SearchModal = () => {
           <Tooltip>
             <TooltipTrigger asChild>
               <div className="p-1">
-                <Search className="inline" />
+                <Search className="inline hover:text-brand" />
               </div>
             </TooltipTrigger>
             <TooltipContent>Search</TooltipContent>
@@ -52,7 +52,7 @@ const SearchModal = () => {
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle className="font-serif">
+          <DialogTitle className="font-sans text-sm font-bold uppercase tracking-wide">
             Search by location, tag, or keyword...
           </DialogTitle>
 

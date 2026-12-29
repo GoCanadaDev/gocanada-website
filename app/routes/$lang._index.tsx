@@ -11,12 +11,14 @@ import { useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 
 import { CardGrid } from "~/components/CardGrid"
+import { FeaturedPostHero } from "~/components/homepage/FeaturedPostHero"
+import { MidRollHighlight } from "~/components/homepage/MidRollHighlight"
 import { TopGrid } from "~/components/homepage/TopGrid"
-import { Trending } from "~/components/homepage/Trending"
 import { Layout } from "~/components/Layout"
 import { LoadMorePosts } from "~/components/LoadMorePosts"
 import { MidRollBannerAd } from "~/components/MidRollBannerAd"
 import { PromoPopup } from "~/components/PromoPopup"
+import { TopAdBanner } from "~/components/TopAdBanner"
 import type { SupportedLanguages } from "~/i18n"
 import { isLangSupportedLang } from "~/lib/isLangSupportedLang"
 import { sanitizeStrings } from "~/lib/sanitizeStrings"
@@ -196,7 +198,7 @@ export const loader: LoaderFunction = async ({ params, request }) => {
 export const headers: HeadersFunction = ({ loaderHeaders }) => loaderHeaders
 
 export default function Index() {
-  const { posts, featuredPosts, trendingPosts, params, popupPromoConfig } =
+  const { posts, featuredPosts, params, popupPromoConfig } =
     useLoaderData<IndexLoaderData>()
   const {
     i18n: { language },
@@ -239,25 +241,13 @@ export default function Index() {
     }
   )
 
-  const { data: trendingPostsData } = useQuery<{
-    trendingPosts: PostPreview[] | null
-  }>(
-    trendingPostsQuery,
-    { language: params.lang },
-    {
-      initial: trendingPosts as unknown as undefined,
-    }
-  )
-
   const sanitizedFrontAndCenterPosts = sanitizeStrings(
     featuredPostsData?.frontAndCenterPosts || []
   )
   const sanitizedFeaturedPosts = sanitizeStrings(
     featuredPostsData?.featuredPosts || []
   )
-  const sanitizedTrendingPosts = sanitizeStrings(
-    trendingPostsData?.trendingPosts || []
-  )
+
   const sanitizedPosts = Object.values(sanitizeStrings(postsData || []))
 
   // Initialize displayed posts with first 12 posts
@@ -265,39 +255,40 @@ export default function Index() {
     if (sanitizedPosts.length > 0 && displayedPosts.length === 0) {
       setDisplayedPosts(sanitizedPosts.slice(0, 12))
     }
-  }, [sanitizedPosts])
+  }, [sanitizedPosts, displayedPosts.length])
 
   const handleLoadMore = (newPosts: PostPreview[]) => {
     setDisplayedPosts((prev) => [...prev, ...newPosts])
   }
 
   return (
-    <Layout translationUrl={currentLang === "en" ? "/fr" : "/en"} useMargins>
-      <TopGrid
-        featuredPosts={sanitizedFeaturedPosts}
-        frontAndCenterPosts={sanitizedFrontAndCenterPosts}
-        mainPostCarouselCycleTime={
-          featuredPostsData?.mainPostCarouselCycleTime ?? 10
-        }
-      />
-      <MidRollBannerAd />
-      <Trending posts={sanitizedTrendingPosts} />
-      <CardGrid posts={displayedPosts} />
-      {displayedPosts.length < totalPostsCount && displayedPosts.length > 0 && (
-        <LoadMorePosts
-          lastPostId={displayedPosts[displayedPosts.length - 1]?._id}
-          lastPostPublishedAt={
-            displayedPosts[displayedPosts.length - 1]?.publishedAt
-          }
-          language={params.lang ?? "en"}
-          onPostsLoaded={handleLoadMore}
-          currentCount={displayedPosts.length}
-          totalCount={totalPostsCount}
-        />
-      )}
-      {popupPromoConfig.popupPromoEnabled && (
-        <PromoPopup config={popupPromoConfig} />
-      )}
+    <Layout translationUrl={currentLang === "en" ? "/fr" : "/en"}>
+      <FeaturedPostHero post={sanitizedFrontAndCenterPosts[0]} />
+      <div className="container mx-auto grid grid-cols-1 gap-4 py-4 lg:gap-12 lg:px-12">
+        <TopGrid featuredPosts={sanitizedFeaturedPosts} />
+        <MidRollBannerAd />
+        <TopAdBanner />
+      </div>
+      <MidRollHighlight post={sanitizedFeaturedPosts[3]} />
+      <div className="container mx-auto grid grid-cols-1 gap-4 py-4 lg:gap-12 lg:px-12">
+        <CardGrid posts={displayedPosts} />
+        {displayedPosts.length < totalPostsCount &&
+          displayedPosts.length > 0 && (
+            <LoadMorePosts
+              lastPostId={displayedPosts[displayedPosts.length - 1]?._id}
+              lastPostPublishedAt={
+                displayedPosts[displayedPosts.length - 1]?.publishedAt
+              }
+              language={params.lang ?? "en"}
+              onPostsLoaded={handleLoadMore}
+              currentCount={displayedPosts.length}
+              totalCount={totalPostsCount}
+            />
+          )}
+        {popupPromoConfig.popupPromoEnabled && (
+          <PromoPopup config={popupPromoConfig} />
+        )}
+      </div>
     </Layout>
   )
 }

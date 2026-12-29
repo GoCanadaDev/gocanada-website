@@ -4,6 +4,7 @@ import {
   type LoaderFunction,
   redirect,
 } from "@remix-run/node"
+import { isValidSignature, SIGNATURE_HEADER_NAME } from "@sanity/webhook"
 
 import { langPreferenceCookie } from "~/cookies.server"
 import { submitPostToIndexNow } from "~/lib/indexNow.server"
@@ -22,8 +23,20 @@ export interface WebhookBody {
 }
 
 export const action: ActionFunction = async ({ request }) => {
-  const json = await request.json()
-  const { _type, _id } = json as WebhookBody
+  const secret = process.env.SANITY_WEBHOOK_SECRET
+  if (!secret) {
+    console.error("SANITY_WEBHOOK_SECRET is not set; rejecting webhook")
+    return new Response("Webhook secret not configured", { status: 500 })
+  }
+
+  const signature = request.headers.get(SIGNATURE_HEADER_NAME)
+  const body = await request.text()
+
+  if (!signature || !(await isValidSignature(body, signature, secret))) {
+    return new Response("Invalid signature", { status: 401 })
+  }
+
+  const { _type, _id } = JSON.parse(body) as WebhookBody
 
   if (_type === "postType") {
     await purgeCache({

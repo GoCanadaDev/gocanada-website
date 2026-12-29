@@ -161,7 +161,7 @@ export default function CategoryByNameRoute() {
               to={`/${category.language}/categories/${
                 category.slug[category.language]
               }/${subCat.slug[category.language]}`}
-              className="inline-flex flex-nowrap rounded bg-zinc-100 px-2.5 py-0.5 font-medium text-zinc-800 no-underline dark:bg-zinc-700 dark:text-zinc-300"
+              className="inline-flex flex-nowrap rounded-full bg-stone-200 px-2.5 py-0.5 font-medium text-stone-600 no-underline dark:bg-stone-700 dark:text-stone-300"
             >
               {subCat.title[category.language]}
             </Link>
@@ -170,7 +170,12 @@ export default function CategoryByNameRoute() {
 
       <Separator className="my-2" />
       {category.posts?.length ? (
-        <CardGrid posts={category.posts} categoryToUse={category} />
+        <CardGrid
+          posts={category.posts}
+          categoryToUse={category}
+          showViewAll={false}
+          title={null}
+        />
       ) : (
         <Typography.Lead>No posts to display.</Typography.Lead>
       )}

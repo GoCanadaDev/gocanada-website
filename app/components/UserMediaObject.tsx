@@ -28,7 +28,7 @@ export function UserMediaObject({
       {image && (
         <AvatarImage src={urlForImage(image)?.width(96).height(96).url()} />
       )}
-      <AvatarFallback className="text-zinc-500 dark:text-zinc-400">
+      <AvatarFallback className="text-stone-500 dark:text-stone-400">
         <UserSquare2 className="size-8" />
       </AvatarFallback>
     </Avatar>

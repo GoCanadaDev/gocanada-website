@@ -2,6 +2,7 @@ import { Link, useParams } from "@remix-run/react"
 import React from "react"
 
 import type { SupportedLanguages } from "~/i18n"
+import { provinces, territories } from "~/lib/provincesAndTerritories"
 import { useRootLoaderData } from "~/lib/useRootLoaderData"
 
 import { Typography } from "./Typography"
@@ -38,20 +39,7 @@ const ListItem = React.forwardRef<
   )
 })
 
-const provinces = [
-  "Alberta",
-  "British Columbia",
-  "Manitoba",
-  "New Brunswick",
-  "Newfoundland and Labrador",
-  "Nova Scotia",
-  "Ontario",
-  "Prince Edward Island",
-  "Québec",
-  "Saskatchewan",
-]
-
-const territories = ["Northwest Territories", "Nunavut", "Yukon"]
+ListItem.displayName = "ListItem"
 
 export function Navigation() {
   const rootLoaderData = useRootLoaderData()

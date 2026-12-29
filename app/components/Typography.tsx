@@ -10,7 +10,7 @@ type TypographyProps = {
 const H1 = ({ children, className }: TypographyProps) => (
   <h1
     className={cn(
-      "scroll-m-20 font-serif text-4xl font-normal tracking-tight dark:text-zinc-100 lg:text-5xl",
+      "scroll-m-20 font-serif text-4xl font-bold tracking-tight text-stone-600 dark:text-stone-300 lg:text-5xl",
       className
     )}
   >
@@ -21,7 +21,7 @@ const H1 = ({ children, className }: TypographyProps) => (
 const H2 = ({ children, className }: TypographyProps) => (
   <h2
     className={cn(
-      "scroll-m-20 border-b border-zinc-900 pb-2 font-serif text-3xl font-normal tracking-tight first:mt-0 dark:border-zinc-100 dark:text-zinc-100",
+      "scroll-m-20 pb-2 font-serif text-3xl font-normal tracking-tight first:mt-0 dark:border-stone-100 dark:text-stone-100",
       className
     )}
   >
@@ -32,7 +32,7 @@ const H2 = ({ children, className }: TypographyProps) => (
 const H3 = ({ children, className }: TypographyProps) => (
   <h3
     className={cn(
-      "scroll-m-20 font-serif text-2xl font-normal tracking-tight dark:text-zinc-100",
+      "scroll-m-20 font-serif text-2xl font-normal tracking-tight dark:text-stone-100",
       className
     )}
   >
@@ -43,7 +43,7 @@ const H3 = ({ children, className }: TypographyProps) => (
 const H4 = ({ children, className }: TypographyProps) => (
   <h4
     className={cn(
-      "scroll-m-20 font-sans text-xs font-normal uppercase tracking-[6px] dark:text-zinc-100",
+      "scroll-m-20 font-sans text-xs font-bold uppercase tracking-[6px]",
       className
     )}
   >
@@ -81,7 +81,9 @@ const InlineCode = ({ children, className }: TypographyProps) => (
 )
 
 const Lead = ({ children, className }: TypographyProps) => (
-  <p className={cn("font-sans text-xl lg:text-2xl", className)}>{children}</p>
+  <p className={cn("font-serif text-xl font-light lg:text-2xl", className)}>
+    {children}
+  </p>
 )
 
 const TextLarge = ({ children, className }: TypographyProps) => (
@@ -95,7 +97,7 @@ const TextSmall = ({ children, className }: TypographyProps) => (
 )
 
 const TextMuted = ({ children, className }: TypographyProps) => (
-  <p className={cn("text-sm text-zinc-500 dark:text-zinc-400", className)}>
+  <p className={cn("text-sm text-stone-500 dark:text-stone-400", className)}>
     {children}
   </p>
 )

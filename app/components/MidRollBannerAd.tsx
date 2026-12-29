@@ -6,7 +6,7 @@ import { useVisibilityTracker } from "~/lib/useVisibilityTracker"
 import { trackEvent } from "~/lib/utils"
 import { baseUrl } from "~/sanity/projectDetails"
 
-export function MidRollBannerAd({}) {
+export function MidRollBannerAd() {
   const { adConfig } = useRootLoaderData()
   const [currentAdIndex, setCurrentAdIndex] = useState(0)
 

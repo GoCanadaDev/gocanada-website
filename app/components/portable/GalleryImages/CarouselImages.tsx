@@ -80,9 +80,9 @@ export const CarouselImages = ({ value }: GalleryImagesProps) => {
             className="group absolute start-0 top-0 z-30 flex h-full cursor-pointer items-center justify-center px-4 focus:outline-none"
             onClick={() => toIndex(currentSlide - 1)}
           >
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/30 group-hover:bg-white/50 group-focus:outline-none group-focus:ring-4 group-focus:ring-white dark:bg-zinc-800/30 dark:group-hover:bg-zinc-800/60 dark:group-focus:ring-zinc-800/70">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-stone-200/30 group-hover:bg-stone-200/50 group-focus:outline-none group-focus:ring-4 group-focus:ring-white dark:bg-stone-800/30 dark:group-hover:bg-stone-800/60 dark:group-focus:ring-stone-800/70">
               <svg
-                className="h-4 w-4 text-white dark:text-zinc-800 rtl:rotate-180"
+                className="h-4 w-4 text-stone-200 dark:text-stone-800 rtl:rotate-180"
                 aria-hidden="true"
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
@@ -104,9 +104,9 @@ export const CarouselImages = ({ value }: GalleryImagesProps) => {
             className="group absolute end-0 top-0 z-30 flex h-full cursor-pointer items-center justify-center px-4 focus:outline-none"
             onClick={() => toIndex(currentSlide + 1)}
           >
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/30 group-hover:bg-white/50 group-focus:outline-none group-focus:ring-4 group-focus:ring-white dark:bg-zinc-800/30 dark:group-hover:bg-zinc-800/60 dark:group-focus:ring-zinc-800/70">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-stone-200/30 group-hover:bg-stone-200/50 group-focus:outline-none group-focus:ring-4 group-focus:ring-white dark:bg-stone-800/30 dark:group-hover:bg-stone-800/60 dark:group-focus:ring-stone-800/70">
               <svg
-                className="h-4 w-4 text-white dark:text-zinc-800 rtl:rotate-180"
+                className="h-4 w-4 text-stone-200 dark:text-stone-800 rtl:rotate-180"
                 aria-hidden="true"
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
@@ -125,7 +125,7 @@ export const CarouselImages = ({ value }: GalleryImagesProps) => {
           </button>
         </AspectRatio>
         {attribution || caption ? (
-          <figcaption className="flex justify-between font-sans text-sm text-zinc-500 dark:text-zinc-400">
+          <figcaption className="flex justify-between font-sans text-sm text-stone-500 dark:text-stone-400">
             {caption ? <span className="flex-1">{caption}</span> : null}
             {attribution ? (
               <span className="flex-1 text-right">

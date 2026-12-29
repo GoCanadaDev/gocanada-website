@@ -1,4 +1,5 @@
 import type { SupportedLanguages } from "~/i18n"
+import { provinces, territories } from "~/lib/provincesAndTerritories"
 import { sanitizeStrings } from "~/lib/sanitizeStrings"
 import { sanityFetchWithTimeout } from "~/lib/sanityFetchWithTimeout"
 import { client } from "~/sanity/client"
@@ -13,21 +14,6 @@ type FeaturedPostsType = {
   frontAndCenterPosts: PostPreview[] | null
   featuredPosts: PostPreview[] | null
 }
-
-const provinces = [
-  "Alberta",
-  "British Columbia",
-  "Manitoba",
-  "New Brunswick",
-  "Newfoundland and Labrador",
-  "Nova Scotia",
-  "Ontario",
-  "Prince Edward Island",
-  "Québec",
-  "Saskatchewan",
-]
-
-const territories = ["Northwest Territories", "Nunavut", "Yukon"]
 
 const SITE_ORIGIN = "https://gocanada.com"
 

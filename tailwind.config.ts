@@ -23,6 +23,7 @@ const config = {
         brand: "#bf2327",
         brandHover: "#d64945",
         brandDark: "#a00007",
+        almond: "#F1F1ED",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -63,8 +64,15 @@ const config = {
         sm: "calc(var(--radius) - 4px)",
       },
       fontFamily: {
-        sans: ["PT Sans", "Inter", "Roboto", "Open Sans", "sans-serif"],
-        serif: ["Rasa", "PT Serif", "serif"],
+        sans: [
+          "Figtree",
+          "PT Sans",
+          "Inter",
+          "Roboto",
+          "Open Sans",
+          "sans-serif",
+        ],
+        serif: ["Site Serif", "Rasa", "PT Serif", "serif"],
         alternateSerif: ["HV analogue", "Rasa", "PT Serif", "serif"],
         body: [
           "Libre Baskerville",
@@ -87,11 +95,16 @@ const config = {
           "0%": { transform: "translate3d(0, 0, 0)" },
           "100%": { transform: "translate3d(100%, 0, 0)" },
         },
+        marquee: {
+          from: { transform: "translate3d(0, 0, 0)" },
+          to: { transform: "translate3d(-100%, 0, 0)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "autoplay-progress": "autoplay-progress var(--duration) linear 1",
+        marquee: "marquee var(--marquee-duration, 30s) linear infinite",
       },
     },
   },

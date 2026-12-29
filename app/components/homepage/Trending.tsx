@@ -25,7 +25,7 @@ export const Trending = ({ posts }: { posts: PostPreview[] }) => {
       </div>
       <Separator
         orientation="horizontal"
-        className="bg-zinc-900 dark:bg-zinc-100"
+        className="bg-stone-900 dark:bg-stone-100"
       />
     </div>
   )

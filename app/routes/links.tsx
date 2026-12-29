@@ -95,7 +95,7 @@ export default function Links() {
                     href={link.url}
                     target="_blank"
                     rel="noopener"
-                    className="block rounded-md border-2 border-zinc-200 p-4 text-center transition-transform hover:scale-[1.05] dark:border-zinc-100"
+                    className="block rounded-md border-2 border-stone-200 p-4 text-center transition-transform hover:scale-[1.05] dark:border-stone-100"
                   >
                     {link.title}
                   </a>
