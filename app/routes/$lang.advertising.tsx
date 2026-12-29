@@ -3,9 +3,11 @@ import { json } from "@remix-run/node"
 import type { MetaFunction } from "@remix-run/react"
 import { useLoaderData } from "@remix-run/react"
 import { ArrowUpRight, Clapperboard, Dot, Eye, Mail, Play } from "lucide-react"
+import { useEffect } from "react"
 
 import { Footer } from "~/components/Footer"
 import { Logo } from "~/components/Logo"
+import { LogoMarquee } from "~/components/LogoMarquee"
 import { AspectRatio } from "~/components/ui/aspect-ratio"
 import { Separator } from "~/components/ui/separator"
 import { isLangSupportedLang } from "~/lib/isLangSupportedLang"
@@ -135,50 +137,74 @@ const selectedWork = [
     src: "/images/advertising/HD4A2537",
     colSpan: "col-span-5",
     alt: "Travellers stepping off a boat onto a rocky shoreline beneath misty mountains",
+    delay: "delay-100",
   },
   {
     src: "/images/advertising/BRAD_THRIVETOURS_SSM_PhotoByTaylorBurk0F1A3015-5",
     colSpan: "col-span-2",
     alt: "Portrait of a Thrive Tours guide Brad wearing a branded cap and shirt",
+    delay: "delay-300",
   },
   {
     src: "/images/advertising/0F1A22614",
     colSpan: "col-span-5",
     alt: "Two people loading bags into an SUV surrounded by autumn foliage",
+    delay: "delay-500",
   },
   {
     src: "/images/advertising/041A1543",
     colSpan: "col-span-5",
     alt: "Two women walking down a sweeping wood-lined staircase",
+    delay: "delay-100",
   },
   {
     src: "/images/advertising/ShaneChartrand-08051-Edit",
     colSpan: "col-span-3",
     alt: "Overhead view of plated dishes on dark stoneware",
+    delay: "delay-300",
   },
   {
     src: "/images/advertising/BAAWAATINGPOWWOW_SSM_PhotoByTaylorBurk0F1A2256-3BAAWAATINGPOWWOW_SSM_PhotoByTaylorBurk0F1A2818",
     colSpan: "col-span-4",
     alt: "Powwow dancers in colourful regalia walking hand in hand with a child",
+    delay: "delay-500",
   },
   {
     src: "/images/advertising/TaylorBurkPhoto_ITAC_SpiritBearLodge_HiRes_--7",
     colSpan: "col-span-5",
     alt: "Spirit bear wading through a calm forest river",
+    delay: "delay-100",
   },
   {
     src: "/images/advertising/HD4A6997",
     colSpan: "col-span-2",
     alt: "Paddler leaning over the side of a canoe to touch the water",
+    delay: "delay-300",
   },
   {
     src: "/images/advertising/TaylorBurkPhoto_TourismCalgaryFall2025_SmithbiltHats-23",
     colSpan: "col-span-5",
     alt: "Smiling woman trying on a cowboy hat in a hat shop",
+    delay: "delay-500",
   },
 ]
 
 const selectedWorkWidths = [400, 800, 1200, 1600]
+
+const partnerLogos = [
+  { src: "/images/advertising/corona.svg", alt: "Corona", className: "h-16" },
+  { src: "/images/advertising/lexus.svg", alt: "Lexus", className: "h-12" },
+  {
+    src: "/images/advertising/red-bull.svg",
+    alt: "Red Bull",
+    className: "h-16",
+  },
+  {
+    src: "/images/advertising/flight-centre.svg",
+    alt: "Flight Centre",
+    className: "h-8",
+  },
+]
 
 const sectionHeading = (text: string) => (
   <div className="mb-8 flex items-center gap-8">
@@ -204,23 +230,47 @@ const SectionWrapper = ({
     {children}
   </section>
 )
+
+const animateClass =
+  "animated opacity-0 -translate-x-4 transition-[opacity,transform] duration-1000 [&.scroll-animated]:opacity-100 [&.scroll-animated]:translate-x-0"
+
 const Advertising = () => {
   const { staticPage } = useLoaderData<StaticPageLoaderData>()
   const activeSectionId = useActiveSection(sectionIds)
 
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("scroll-animated")
+          }
+        })
+      },
+      { threshold: 0.1 }
+    )
+
+    const elements = document.querySelectorAll(".scroll-animation .animated")
+    elements.forEach((element) => observer.observe(element))
+
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <div className="bg-stone-900 text-stone-100">
-      <header className="container mx-auto py-4 lg:px-12">
+    <div className="scroll-animation bg-stone-900 text-stone-100 antialiased">
+      <header className="container mx-auto py-4">
         <div className="flex items-center justify-start gap-4 overflow-hidden">
-          <Logo className="shrink-0" />
+          <div className="w-24 shrink-0 sm:w-auto">
+            <Logo className="shrink-0" />
+          </div>
           <Separator orientation="vertical" className="h-8" />
-          <span className="shrink-0 font-bold uppercase tracking-widest">
+          <span className="shrink-0 text-sm font-bold uppercase tracking-widest sm:text-base">
             Work With Us
           </span>
           <Separator orientation="horizontal" />
         </div>
       </header>
-      <div className="relative bg-stone-200/40 pb-4 dark:bg-stone-800 md:pb-0">
+      <div className="relative">
         <AspectRatio ratio={2.5} className="overflow-clip">
           <video
             playsInline
@@ -233,27 +283,24 @@ const Advertising = () => {
             <source src={staticPage.videoUrl} type="video/mp4" />
           </video>
         </AspectRatio>
-        <div className="relative mx-auto h-fit md:absolute md:inset-0 md:top-1/2 md:-translate-y-1/2">
-          <div className="container mx-auto mb-8 lg:px-12">
-            <h1 className="text-6xl font-bold drop-shadow-md">
-              Let's Create
-              <br /> Something
-              <br /> Worth Sharing.
+        <div className="relative mx-auto mt-8 h-fit sm:absolute sm:inset-0 sm:top-1/2 sm:mt-0 sm:-translate-y-1/2">
+          <div className="container mx-auto mb-8">
+            <h1 className="w-full text-4xl font-bold drop-shadow-md sm:w-2/3 sm:text-5xl md:text-6xl lg:w-1/2">
+              Let's Create Something Worth Sharing.
             </h1>
           </div>
         </div>
       </div>
-      <section className="container mx-auto py-8 lg:px-12">
-        <div className="grid grid-cols-6 gap-8 border-y-2 py-8">
-          <img src="https://via.placeholder.com/200x100" />
-          <img src="https://via.placeholder.com/200x100" />
-          <img src="https://via.placeholder.com/200x100" />
-          <img src="https://via.placeholder.com/200x100" />
-          <img src="https://via.placeholder.com/200x100" />
-          <img src="https://via.placeholder.com/200x100" />
-        </div>
+      <div className="container mx-auto py-0 sm:py-8">
+        <Separator orientation="horizontal" className="my-2" />
+      </div>
+      <section aria-label="Brands we've worked with">
+        <LogoMarquee logos={partnerLogos} />
       </section>
-      <div className="container mx-auto py-8 lg:px-12">
+      <div className="container mx-auto py-0 sm:py-8">
+        <Separator orientation="horizontal" className="my-2" />
+      </div>
+      <div className="container mx-auto py-8">
         <div className="grid grid-cols-12">
           <div className="col-span-2 text-sm">
             <nav className="sticky top-4">
@@ -269,7 +316,7 @@ const Advertising = () => {
                           : undefined
                       }
                       className={cn(
-                        "rounded-full border px-3 py-1 font-bold transition-colors duration-300 ease-in-out",
+                        "rounded-full border px-3 py-1 font-bold transition-colors duration-300 ease-in-out hover:border-brand",
                         item.href === `#${activeSectionId}` && "border-brand"
                       )}
                     >
@@ -284,19 +331,20 @@ const Advertising = () => {
             <SectionWrapper heading="Overview">
               <div className="flex gap-16">
                 <div className="w-1/2 border-r-2">
-                  <h2 className="text-6xl font-bold">
-                    Original Storytelling. Global Reach.
+                  <h2 className={cn("text-6xl font-bold", animateClass)}>
+                    Original Storytelling. <br />
+                    Global Reach.
                   </h2>
                 </div>
                 <div className="w-1/2 space-y-4">
-                  <p>
+                  <p className={cn("delay-100", animateClass)}>
                     Go Canada is an independent Canadian travel media and
                     production company, bringing together original filmmaking,
                     photography and editorial storytelling with @CANADA, one of
                     the world's largest communities of Canada-focused
                     travellers.
                   </p>
-                  <p>
+                  <p className={cn("delay-200", animateClass)}>
                     Through our social channels and publishing platforms, we
                     help brands and destinations create compelling content and
                     connect with travel audiences around the world.
@@ -305,49 +353,58 @@ const Advertising = () => {
               </div>
               <div className="mt-8 border-b-8 border-brand" />
             </SectionWrapper>
-            <SectionWrapper heading="Audience & Reach">
-              <div className="relative overflow-hidden py-8">
-                <div className="absolute inset-0 z-0">
-                  <img
-                    src="/images/advertising/HD4A2537-1600w.webp"
-                    srcSet="/images/advertising/HD4A2537-400w.webp 400w, /images/advertising/HD4A2537-800w.webp 800w, /images/advertising/HD4A2537-1200w.webp 1200w, /images/advertising/HD4A2537-1600w.webp 1600w"
-                    sizes="(min-width: 768px) 50vw, 100vw"
-                    alt=""
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <div className="absolute inset-0 z-10 hidden w-full bg-gradient-to-r from-stone-900 via-stone-900/80 to-transparent md:block"></div>
-                <div className="absolute -right-64 bottom-0 top-16 z-20 w-full">
-                  <img
-                    src="/images/advertising/hand-with-phone-1600w.webp"
-                    srcSet="/images/advertising/hand-with-phone-400w.webp 400w, /images/advertising/hand-with-phone-800w.webp 800w, /images/advertising/hand-with-phone-1200w.webp 1200w, /images/advertising/hand-with-phone-1600w.webp 1600w"
-                    sizes="(min-width: 768px) 50vw, 100vw"
-                    alt=""
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <div className="relative z-30">
-                  <h2 className="text-4xl font-bold">
+            <div className="relative overflow-hidden py-8">
+              <div className="absolute inset-0 z-0">
+                <img
+                  src="/images/advertising/HD4A2537-1600w.webp"
+                  srcSet="/images/advertising/HD4A2537-400w.webp 400w, /images/advertising/HD4A2537-800w.webp 800w, /images/advertising/HD4A2537-1200w.webp 1200w, /images/advertising/HD4A2537-1600w.webp 1600w"
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  alt=""
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="absolute inset-0 z-10 hidden w-full bg-gradient-to-r from-stone-900 via-stone-900/80 to-transparent md:block"></div>
+              <div className="absolute -right-64 bottom-0 top-16 z-20 w-full">
+                <img
+                  src="/images/advertising/hand-with-phone-1600w.webp"
+                  srcSet="/images/advertising/hand-with-phone-400w.webp 400w, /images/advertising/hand-with-phone-800w.webp 800w, /images/advertising/hand-with-phone-1200w.webp 1200w, /images/advertising/hand-with-phone-1600w.webp 1600w"
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  alt=""
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="relative z-30">
+                <SectionWrapper heading="Audience & Reach">
+                  <h2 className={cn("text-4xl font-bold", animateClass)}>
                     A Global Audience,
                     <br /> Built Around Canada.
                   </h2>
-                  <h2 className="text-8xl font-bold">2.4M+</h2>
-                  <span className="mb-8 block font-bold uppercase tracking-wider">
+                  <h2
+                    className={cn("text-8xl font-bold delay-200", animateClass)}
+                  >
+                    2.4M+
+                  </h2>
+                  <span
+                    className={cn(
+                      "mb-8 block font-bold uppercase tracking-wider delay-300",
+                      animateClass
+                    )}
+                  >
                     Instagram followers worldwide
                   </span>
                   <div className="w-1/2">
                     <div className="flex h-24 items-start gap-8 text-xs font-bold uppercase tracking-wider">
-                      <div>
+                      <div className={cn("delay-300", animateClass)}>
                         <span className="block text-4xl">3.2M</span> views in
                         the last 30 days
                       </div>
                       <Separator orientation="vertical" className="" />
-                      <div>
+                      <div className={cn("delay-500", animateClass)}>
                         <span className="block text-4xl">79%</span> of our
                         audience aged 25&ndash;44
                       </div>
                       <Separator orientation="vertical" className="" />
-                      <div>
+                      <div className={cn("delay-700", animateClass)}>
                         <span className="block text-4xl">150k+</span> minimum
                         guaranteed impressions per sponsored carousel
                       </div>
@@ -355,20 +412,20 @@ const Advertising = () => {
                     <Separator orientation="horizontal" className="my-8" />
                     {sectionHeading("Our audience by location")}
                     <div className="flex h-16 items-start gap-8 text-xs font-bold uppercase tracking-wider">
-                      <div>
+                      <div className={cn("", animateClass)}>
                         <span className="block text-4xl">550k+</span> Canada
                       </div>
                       <Separator orientation="vertical" className="" />
-                      <div>
+                      <div className={cn("delay-300", animateClass)}>
                         <span className="block text-4xl">300k+</span> United
                         States
                       </div>
                       <Separator orientation="vertical" className="" />
-                      <div>
+                      <div className={cn("delay-500", animateClass)}>
                         <span className="block text-4xl">220k+</span> India
                       </div>
                       <Separator orientation="vertical" className="" />
-                      <div>
+                      <div className={cn("delay-700", animateClass)}>
                         <span className="block text-4xl">120k+</span> Brazil
                       </div>
                     </div>
@@ -378,16 +435,16 @@ const Advertising = () => {
                       GoCanada.com.
                     </div>
                   </div>
-                </div>
+                </SectionWrapper>
               </div>
-            </SectionWrapper>
+            </div>
             <SectionWrapper heading="Beyond the numbers">
               <div className="grid min-h-24 grid-cols-12 gap-16">
                 <div className="col-span-5 space-y-4">
-                  <h2 className="text-5xl font-bold">
+                  <h2 className={cn("text-5xl font-bold", animateClass)}>
                     Some stories take on a life of their own.
                   </h2>
-                  <p className="text-lg">
+                  <p className={cn("text-lg delay-100", animateClass)}>
                     Our reach extends well beyond our follower count. Through
                     compelling editorial content, @CANADA regularly generates
                     organic moments of discovery, with standout stories reaching
@@ -396,7 +453,12 @@ const Advertising = () => {
                   </p>
                 </div>
                 <div className="col-span-4 border-l-2 pl-16">
-                  <div className="group relative overflow-hidden rounded-3xl">
+                  <div
+                    className={cn(
+                      "group relative overflow-hidden rounded-3xl",
+                      animateClass
+                    )}
+                  >
                     <img
                       src="/images/advertising/floating-flutes.jpg"
                       alt="Floating Flutes"
@@ -425,18 +487,18 @@ const Advertising = () => {
                 </div>
                 <div className="col-span-3 font-bold uppercase tracking-wider">
                   <span className="mb-8 block">Organic Community Share</span>
-                  <div>
+                  <div className={cn("delay-100", animateClass)}>
                     <span className="block text-5xl">3.8M</span> views
                   </div>
                   <Separator
                     orientation="horizontal"
                     className="my-4 bg-brand"
                   />
-                  <div>
+                  <div className={cn("delay-300", animateClass)}>
                     <span className="block text-5xl">23k</span> shares
                   </div>
                   <Separator orientation="horizontal" className="my-4" />
-                  <div>
+                  <div className={cn("delay-500", animateClass)}>
                     <span className="block text-5xl">177,568</span> interactions
                   </div>
                 </div>
@@ -457,18 +519,18 @@ const Advertising = () => {
             <SectionWrapper heading="Go Canada Studios">
               <div className="flex gap-16">
                 <div className="flex w-1/2 flex-col justify-center border-r-2">
-                  <h2 className="text-5xl font-bold">
+                  <h2 className={cn("text-5xl font-bold", animateClass)}>
                     Canadian stories. World-class creative.
                   </h2>
                 </div>
                 <div className="w-1/2 space-y-4">
-                  <p>
+                  <p className={cn("delay-100", animateClass)}>
                     Go Canada Studios is our creative production arm, bringing
                     together a nationwide network of photographers, filmmakers
                     and storytellers to create original content for destinations
                     and brands.
                   </p>
-                  <p>
+                  <p className={cn("delay-200", animateClass)}>
                     From cinematic films and commercial photography to editorial
                     features and social-first campaigns, we develop and produce
                     work that captures the character of a place, connects with
@@ -486,7 +548,7 @@ const Advertising = () => {
               </div>
               {/* The aspect ratio sets the overall height, split into 3 equal rows */}
               <div className="mb-12 grid aspect-[14/9] min-h-0 grid-cols-12 grid-rows-3 gap-2">
-                {selectedWork.map(({ src, colSpan, alt }) => (
+                {selectedWork.map(({ src, colSpan, alt, delay }) => (
                   <img
                     key={src}
                     src={`${src}-1600w.webp`}
@@ -495,7 +557,7 @@ const Advertising = () => {
                       .join(", ")}
                     sizes="35vw"
                     alt={alt}
-                    className={`h-full w-full object-cover ${colSpan}`}
+                    className={`h-full w-full object-cover ${colSpan} ${delay} ${animateClass}`}
                   />
                 ))}
               </div>
@@ -503,7 +565,7 @@ const Advertising = () => {
               {sectionHeading("What we create")}
 
               <div className="grid grid-cols-3 gap-8">
-                <div className="space-y-4">
+                <div className={cn("space-y-4 delay-100", animateClass)}>
                   <Separator orientation="horizontal" className="opacity-40" />
                   <h2 className="text-xl font-bold">Film & Motion</h2>
                   <p className="text-stone-400">
@@ -511,7 +573,7 @@ const Advertising = () => {
                     video built for campaigns and multi-channel use.
                   </p>
                 </div>
-                <div className="space-y-4">
+                <div className={cn("space-y-4 delay-300", animateClass)}>
                   <Separator orientation="horizontal" className="opacity-40" />
                   <h2 className="text-xl font-bold">Commercial Photography</h2>
                   <p className="text-stone-400">
@@ -519,7 +581,7 @@ const Advertising = () => {
                     destination marketing, advertising and brand-owned channels.
                   </p>
                 </div>
-                <div className="space-y-4">
+                <div className={cn("space-y-4 delay-500", animateClass)}>
                   <Separator orientation="horizontal" className="opacity-40" />
                   <h2 className="text-xl font-bold">
                     Editorial & Social-First
@@ -552,7 +614,7 @@ const Advertising = () => {
                 </h2>
                 <a
                   href="/en/contact"
-                  className="flex items-center gap-4 rounded-full border px-4 py-2 text-sm"
+                  className="flex items-center gap-4 rounded-full border px-4 py-2 text-sm font-bold transition-colors duration-200 hover:border-brand"
                 >
                   Discuss a production{" "}
                   <ArrowUpRight className="size-4 text-brand" />

@@ -45,7 +45,7 @@ import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from "./resource.og"
 const PASSWORD = "arctic2026"
 
 const animateClass =
-  "animated opacity-0 translate-y-4 transition-all duration-1000 [&.scroll-animated]:opacity-100 [&.scroll-animated]:translate-y-0"
+  "animated opacity-0 translate-y-4 transition-[opacity,transform] duration-1000 [&.scroll-animated]:opacity-100 [&.scroll-animated]:translate-y-0"
 
 export const meta: MetaFunction = () => {
   const title = "Arctic Passage 2026"
@@ -203,7 +203,7 @@ export default function ArcticPassage2026() {
   }
 
   return (
-    <div className="scroll-animation min-h-screen !bg-sky-950 !text-sky-100 dark:bg-sky-950 dark:text-sky-100">
+    <div className="scroll-animation min-h-screen !bg-sky-950 !text-sky-100 antialiased dark:bg-sky-950 dark:text-sky-100">
       <Dialog open={open} onOpenChange={() => {}}>
         <DialogContent
           className="[&>button]:hidden"
