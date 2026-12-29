@@ -192,24 +192,32 @@ const selectedWork = [
 const selectedWorkWidths = [400, 800, 1200, 1600]
 
 const partnerLogos = [
-  { src: "/images/advertising/corona.svg", alt: "Corona", className: "h-16" },
-  { src: "/images/advertising/lexus.svg", alt: "Lexus", className: "h-12" },
+  {
+    src: "/images/advertising/corona.svg",
+    alt: "Corona",
+    className: "h-8 md:h-16",
+  },
+  {
+    src: "/images/advertising/lexus.svg",
+    alt: "Lexus",
+    className: "h-6 md:h-12",
+  },
   {
     src: "/images/advertising/red-bull.svg",
     alt: "Red Bull",
-    className: "h-16",
+    className: "h-8 md:h-16",
   },
   {
     src: "/images/advertising/flight-centre.svg",
     alt: "Flight Centre",
-    className: "h-8",
+    className: "h-4 md:h-8",
   },
 ]
 
 const sectionHeading = (text: string) => (
   <div className="mb-8 flex items-center gap-8">
     <h1 className="font-bold uppercase tracking-widest">{text}</h1>
-    <Separator orientation="horizontal" className="h-2 w-32 bg-brand" />
+    <Separator orientation="horizontal" className="h-2 w-32  bg-brand" />
   </div>
 )
 
@@ -221,7 +229,7 @@ const SectionWrapper = ({
   heading: string
 }) => (
   <section
-    className="scroll-mt-4 border-l-2 pl-8"
+    className="scroll-mt-4 md:border-l-2 md:pl-8"
     id={subNavItems
       .find((item) => item.label === heading)
       ?.href.replace(/#/g, "")}
@@ -291,18 +299,18 @@ const Advertising = () => {
           </div>
         </div>
       </div>
-      <div className="container mx-auto py-0 sm:py-8">
-        <Separator orientation="horizontal" className="my-2" />
+      <div className="container mx-auto py-0 md:py-8">
+        <Separator orientation="horizontal" className="my-4 md:my-2" />
       </div>
       <section aria-label="Brands we've worked with">
         <LogoMarquee logos={partnerLogos} />
       </section>
-      <div className="container mx-auto py-0 sm:py-8">
-        <Separator orientation="horizontal" className="my-2" />
+      <div className="container mx-auto py-0 md:py-8">
+        <Separator orientation="horizontal" className="my-4 md:my-2" />
       </div>
       <div className="container mx-auto py-8">
-        <div className="grid grid-cols-12">
-          <div className="col-span-2 text-sm">
+        <div className="md:grid md:grid-cols-12">
+          <div className="col-span-2 hidden text-sm md:block">
             <nav className="sticky top-4">
               <ul className="space-y-4">
                 {subNavItems.map((item) => (
@@ -329,14 +337,19 @@ const Advertising = () => {
           </div>
           <div className="col-span-10 space-y-8">
             <SectionWrapper heading="Overview">
-              <div className="flex gap-16">
-                <div className="w-1/2 border-r-2">
-                  <h2 className={cn("text-6xl font-bold", animateClass)}>
+              <div className="flex flex-col gap-8 md:flex-row md:gap-16">
+                <div className="w-full md:w-1/2 md:border-r-2">
+                  <h2
+                    className={cn(
+                      "text-3xl font-bold md:text-6xl",
+                      animateClass
+                    )}
+                  >
                     Original Storytelling. <br />
                     Global Reach.
                   </h2>
                 </div>
-                <div className="w-1/2 space-y-4">
+                <div className="w-full space-y-4 md:w-1/2">
                   <p className={cn("delay-100", animateClass)}>
                     Go Canada is an independent Canadian travel media and
                     production company, bringing together original filmmaking,
@@ -354,7 +367,7 @@ const Advertising = () => {
               <div className="mt-8 border-b-8 border-brand" />
             </SectionWrapper>
             <div className="relative overflow-hidden py-8">
-              <div className="absolute inset-0 z-0">
+              <div className="inset-0 z-0 mb-8 md:absolute md:mb-0">
                 <img
                   src="/images/advertising/HD4A2537-1600w.webp"
                   srcSet="/images/advertising/HD4A2537-400w.webp 400w, /images/advertising/HD4A2537-800w.webp 800w, /images/advertising/HD4A2537-1200w.webp 1200w, /images/advertising/HD4A2537-1600w.webp 1600w"
@@ -364,7 +377,7 @@ const Advertising = () => {
                 />
               </div>
               <div className="absolute inset-0 z-10 hidden w-full bg-gradient-to-r from-stone-900 via-stone-900/80 to-transparent md:block"></div>
-              <div className="absolute -right-64 bottom-0 top-16 z-20 w-full">
+              <div className="absolute -right-64 bottom-0 top-16 z-20 hidden w-full md:block">
                 <img
                   src="/images/advertising/hand-with-phone-1600w.webp"
                   srcSet="/images/advertising/hand-with-phone-400w.webp 400w, /images/advertising/hand-with-phone-800w.webp 800w, /images/advertising/hand-with-phone-1200w.webp 1200w, /images/advertising/hand-with-phone-1600w.webp 1600w"
@@ -392,18 +405,32 @@ const Advertising = () => {
                   >
                     Instagram followers worldwide
                   </span>
-                  <div className="w-1/2">
-                    <div className="flex h-24 items-start gap-8 text-xs font-bold uppercase tracking-wider">
+                  <div className="md:w-1/2">
+                    <div className="flex flex-col items-start gap-8 text-xs font-bold uppercase tracking-wider md:h-24 md:flex-row">
                       <div className={cn("delay-300", animateClass)}>
                         <span className="block text-4xl">3.2M</span> views in
                         the last 30 days
                       </div>
-                      <Separator orientation="vertical" className="" />
+                      <Separator
+                        orientation="vertical"
+                        className="hidden md:block"
+                      />
+                      <Separator
+                        orientation="horizontal"
+                        className="block md:hidden"
+                      />
                       <div className={cn("delay-500", animateClass)}>
                         <span className="block text-4xl">79%</span> of our
                         audience aged 25&ndash;44
                       </div>
-                      <Separator orientation="vertical" className="" />
+                      <Separator
+                        orientation="vertical"
+                        className="hidden md:block"
+                      />
+                      <Separator
+                        orientation="horizontal"
+                        className="block md:hidden"
+                      />
                       <div className={cn("delay-700", animateClass)}>
                         <span className="block text-4xl">150k+</span> minimum
                         guaranteed impressions per sponsored carousel
@@ -411,26 +438,39 @@ const Advertising = () => {
                     </div>
                     <Separator orientation="horizontal" className="my-8" />
                     {sectionHeading("Our audience by location")}
-                    <div className="flex h-16 items-start gap-8 text-xs font-bold uppercase tracking-wider">
+                    <div className="flex flex-wrap items-start gap-8 text-xs font-bold uppercase tracking-wider md:h-16 md:flex-row md:flex-nowrap">
                       <div className={cn("", animateClass)}>
                         <span className="block text-4xl">550k+</span> Canada
                       </div>
-                      <Separator orientation="vertical" className="" />
+                      <Separator
+                        orientation="vertical"
+                        className="hidden md:block"
+                      />
                       <div className={cn("delay-300", animateClass)}>
                         <span className="block text-4xl">300k+</span> United
                         States
                       </div>
-                      <Separator orientation="vertical" className="" />
+                      <Separator
+                        orientation="vertical"
+                        className="hidden md:block"
+                      />
+                      <Separator
+                        orientation="horizontal"
+                        className="block md:hidden"
+                      />
                       <div className={cn("delay-500", animateClass)}>
                         <span className="block text-4xl">220k+</span> India
                       </div>
-                      <Separator orientation="vertical" className="" />
+                      <Separator
+                        orientation="vertical"
+                        className="hidden md:block"
+                      />
                       <div className={cn("delay-700", animateClass)}>
                         <span className="block text-4xl">120k+</span> Brazil
                       </div>
                     </div>
                     <Separator orientation="horizontal" className="mb-4 mt-8" />
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-start justify-start gap-2">
                       <Mail /> Plus 22K newsletter subscribers through
                       GoCanada.com.
                     </div>
@@ -439,7 +479,7 @@ const Advertising = () => {
               </div>
             </div>
             <SectionWrapper heading="Beyond the numbers">
-              <div className="grid min-h-24 grid-cols-12 gap-16">
+              <div className="min-h-24 gap-16 space-y-8 md:grid md:grid-cols-12 md:space-y-0">
                 <div className="col-span-5 space-y-4">
                   <h2 className={cn("text-5xl font-bold", animateClass)}>
                     Some stories take on a life of their own.
@@ -452,7 +492,7 @@ const Advertising = () => {
                     beyond our own community.
                   </p>
                 </div>
-                <div className="col-span-4 border-l-2 pl-16">
+                <div className="col-span-4 md:border-l-2 md:pl-16">
                   <div
                     className={cn(
                       "group relative overflow-hidden rounded-3xl",
@@ -517,13 +557,13 @@ const Advertising = () => {
               </h2>
             </div>
             <SectionWrapper heading="Go Canada Studios">
-              <div className="flex gap-16">
-                <div className="flex w-1/2 flex-col justify-center border-r-2">
+              <div className="gap-16 space-y-8 md:flex md:space-y-0">
+                <div className="flex-col justify-center md:flex md:w-1/2 md:border-r-2">
                   <h2 className={cn("text-5xl font-bold", animateClass)}>
                     Canadian stories. World-class creative.
                   </h2>
                 </div>
-                <div className="w-1/2 space-y-4">
+                <div className="space-y-4 md:w-1/2">
                   <p className={cn("delay-100", animateClass)}>
                     Go Canada Studios is our creative production arm, bringing
                     together a nationwide network of photographers, filmmakers
@@ -564,7 +604,7 @@ const Advertising = () => {
 
               {sectionHeading("What we create")}
 
-              <div className="grid grid-cols-3 gap-8">
+              <div className="grid-cols-3 gap-8 space-y-8 md:grid md:space-y-0">
                 <div className={cn("space-y-4 delay-100", animateClass)}>
                   <Separator orientation="horizontal" className="opacity-40" />
                   <h2 className="text-xl font-bold">Film & Motion</h2>
@@ -594,27 +634,31 @@ const Advertising = () => {
               </div>
               <div className="my-8 space-y-4">
                 <Separator orientation="horizontal" className="opacity-40" />
-                <div className="flex items-center gap-4 text-sm">
+                <div className="items-center gap-4 text-sm md:flex">
                   <span className="font-bold uppercase tracking-wider">
                     Full-Service Production
                   </span>
-                  <div className="flex items-center text-stone-400">
+                  <div className="flex flex-wrap items-center text-stone-400 md:flex-nowrap">
                     <span>Creative development</span>
-                    <Dot /> <span>Pre-production</span> <Dot />
-                    <span>Production</span> <Dot />
-                    <span>Post-production</span> <Dot />
+                    <Dot />
+                    <span>Pre-production</span>
+                    <Dot />
+                    <span>Production</span>
+                    <Dot />
+                    <span>Post-production</span>
+                    <Dot />
                     <span>Licensing & asset delivery</span>
                   </div>
                 </div>
                 <Separator orientation="horizontal" className="opacity-40" />
               </div>
-              <div className="my-8 flex justify-between">
+              <div className="my-8 justify-between space-y-4 md:flex md:space-y-0">
                 <h2 className="text-2xl font-bold">
                   Original productions. With or without media distribution.
                 </h2>
                 <a
                   href="/en/contact"
-                  className="flex items-center gap-4 rounded-full border px-4 py-2 text-sm font-bold transition-colors duration-200 hover:border-brand"
+                  className="inline-flex items-center gap-4 rounded-full border px-4 py-2 text-sm font-bold transition-colors duration-200 hover:border-brand"
                 >
                   Discuss a production{" "}
                   <ArrowUpRight className="size-4 text-brand" />
